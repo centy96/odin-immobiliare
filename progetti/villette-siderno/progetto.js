@@ -769,4 +769,25 @@
       });
     }
   }
+  // ---------------------------------------------------------------- disegno tecnico che si traccia + luogo
+  (function () {
+    var td = $('#td'), place = document.querySelector('.place');
+    Array.prototype.forEach.call(document.querySelectorAll('.place__item'), function (el, i) { el.style.setProperty('--i', i); });
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      if (td) td.classList.add('is-on', 'is-drawn');
+      if (place) place.classList.add('is-on');
+      return;
+    }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        io.unobserve(x.target);
+        x.target.classList.add('is-on');
+        // finito il disegno, le linee di apertura porte e proiezione scala diventano tratteggiate
+        if (x.target === td) setTimeout(function () { td.classList.add('is-drawn'); }, 5200);
+      });
+    }, { threshold: .3 });
+    if (td) io.observe(td);
+    if (place) io.observe(place);
+  })();
 })();

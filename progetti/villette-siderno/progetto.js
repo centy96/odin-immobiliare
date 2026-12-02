@@ -23,8 +23,8 @@
   // Stanze: rettangoli in % sull'immagine della pianta [sinistra, alto, destra, basso]
   var STEPS = [
     // piano terra (pianta-terra.jpg)
-    { plan: 0, rect: [8, 39.5, 68.5, 94.5], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² open space', area: '47,39 m² insieme alla cucina', text: 'Si entra direttamente nella zona giorno: soggiorno e cucina sono un unico grande spazio luminoso, senza pareti.' },
-    { plan: 0, rect: [8, 3, 91, 39.5], name: 'Cucina e pranzo', photo: 'img/interno-cucina.jpg', tag: '47,39 m² open space', area: '47,39 m² insieme al soggiorno', text: 'Cucina a vista e tavolo da sei, nello stesso ambiente del soggiorno.' },
+    { plan: 0, rect: [8, 39.5, 68.5, 94.5], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
+    { plan: 0, rect: [8, 3, 91, 39.5], name: 'Cucina e pranzo', photo: 'img/interno-cucina.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Cucina a vista e tavolo da sei, nello stesso ambiente del soggiorno.' },
     { plan: 0, rect: [51, 40, 91, 49.5], name: 'Scala interna', area: '', text: 'Collega i tre livelli della casa, fino ai terrazzi in copertura.' },
     { plan: 0, rect: [69, 49.5, 91, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
     { plan: 0, rect: [69, 72.5, 91, 94.5], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },
@@ -44,8 +44,8 @@
 
   // Vista d'insieme di ogni piano, mostrata prima delle singole stanze
   var FLOORS = [
-    { name: 'Piano terra', area: '54,64 m² interni', text: 'La zona giorno è un unico grande spazio di 47,39 m², cucina e soggiorno insieme; poi il ripostiglio e il bagno di servizio.',
-      list: [['Cucina + soggiorno, un unico spazio', '47,39 m²'], ['Ripostiglio', '3,80 m²'], ['Bagno', '3,45 m²']] },
+    { name: 'Piano terra', area: '54,64 m² interni', text: 'La zona giorno: un open space con cucina e soggiorno, il ripostiglio e il bagno di servizio.',
+      list: [['Cucina e soggiorno', '47,39 m²'], ['Ripostiglio', '3,80 m²'], ['Bagno', '3,45 m²']] },
     { name: 'Piano primo', area: '50,61 m² interni + 17,57 m² di balconi', text: 'La zona notte: due camere, uno studio, due bagni e la cabina armadio.',
       list: [['Camera', '14,06 m²'], ['Camera 1', '11,00 m²'], ['Studio', '9,53 m²'], ['Cabina armadio', '4,41 m²'], ['Bagno', '4,09 m²'], ['Bagno 1', '3,96 m²'], ['Disimpegno', '3,56 m²'], ['Balconi', '9,63 + 7,94 m²']] },
     { name: 'Copertura', area: '69,35 m² di terrazzi + 7,80 m² interni', text: 'Due terrazzi sul tetto, collegati dalla scala e dal locale tecnico.',
@@ -102,6 +102,13 @@
     p.appendChild(el);
     return el;
   });
+  // velo sull'angolo escluso di una zona a L (es. ripostiglio e bagno accanto all'open space)
+  var cuts = plans.map(function (p) {
+    var el = document.createElement('div');
+    el.className = 'spot-cut';
+    p.appendChild(el);
+    return el;
+  });
   STEPS.forEach(function (s) {
     var el = document.createElement('div');
     el.className = 'room';
@@ -109,8 +116,13 @@
     el.style.top = s.rect[1] + '%';
     el.style.width = (s.rect[2] - s.rect[0]) + '%';
     el.style.height = (s.rect[3] - s.rect[1]) + '%';
+    if (s.cut) {   // zona a L: si toglie l'angolo occupato da altre stanze
+      var cx = (s.cut[0] - s.rect[0]) / (s.rect[2] - s.rect[0]) * 100, cy = (s.cut[1] - s.rect[1]) / (s.rect[3] - s.rect[1]) * 100;
+      el.style.clipPath = 'polygon(0 0,100% 0,100% ' + cy + '%,' + cx + '% ' + cy + '%,' + cx + '% 100%,0 100%)';
+    }
     var tag = document.createElement('span');
     tag.className = 'room__tag';
+    if (s.label) { tag.style.left = s.label[0] + '%'; tag.style.top = s.label[1] + '%'; }
     tag.innerHTML = '<b></b><small></small>';
     tag.firstChild.textContent = s.name;
     tag.lastChild.textContent = s.tag !== undefined ? s.tag : s.area;
@@ -497,6 +509,13 @@
       } else if (A.plan !== B.plan && A.plan === pi && A.kind === 'room') {
         rc = rectOf(A); dim = 1 - seg(k, 0, 0.5);
       }
+      var cutA = A.step && A.step.cut, cutB = B.step && B.step.cut, cr = cutA || cutB;
+      var cw = A.plan === B.plan && A.plan === pi ? lerp(cutA ? 1 : 0, cutB ? 1 : 0, k) : (A.plan === pi && cutA ? 1 : 0);
+      cuts[pi].style.opacity = (dim * cw).toFixed(3);
+      if (cr && dim * cw > 0.001) {
+        cuts[pi].style.left = cr[0] + '%'; cuts[pi].style.top = cr[1] + '%';
+        cuts[pi].style.width = (cr[2] - cr[0]) + '%'; cuts[pi].style.height = (cr[3] - cr[1]) + '%';
+      }
       sp.style.opacity = dim.toFixed(3);
       if (dim > 0.001) {
         sp.style.left = rc[0].toFixed(3) + '%'; sp.style.top = rc[1].toFixed(3) + '%';
@@ -619,14 +638,13 @@
       en.forEach(function (x) {
         if (!x.isIntersecting) return;
         io.unobserve(x.target);
+        // i numeri dello stesso gruppo partono insieme, uno dopo l'altro
         var group = x.target.closest('.numbers');
         var list = group ? Array.prototype.slice.call(group.querySelectorAll('.count')) : [x.target];
-        list.forEach(function (el) {
+        list.forEach(function (el, i) {
           if (el.dataset.ran) return;
           el.dataset.ran = '1'; io.unobserve(el);
-          var dd = el.closest('.numbers > div');
-          var idx = dd ? Array.prototype.indexOf.call(dd.parentNode.children, dd) : 0;
-          run(el, idx * 160 + (el.closest('span') ? 350 : 0));
+          run(el, i * 160);
         });
       });
     }, { threshold: .6 });

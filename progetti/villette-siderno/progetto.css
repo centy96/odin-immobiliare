@@ -187,6 +187,10 @@ html { scroll-snap-type: y proximity; }
   border: 2px solid var(--gold); background: rgba(184, 146, 79, .07);
   box-shadow: 0 0 0 200vmax rgba(245, 241, 234, .64);   /* schiarisce il resto della pianta */
 }
+.spot-cut {
+  position: absolute; opacity: 0; pointer-events: none; z-index: 1;
+  background: rgba(245, 241, 234, .9); border-left: 2px solid var(--gold); border-top: 2px solid var(--gold);
+}
 /* stanze: contorno tratteggiato + etichetta con nome e m² */
 .room { position: absolute; opacity: 0; pointer-events: none; --act: 0; }
 .room::before { content: ""; position: absolute; inset: 0; border: 1px dashed rgba(138, 107, 51, .7); opacity: calc(1 - var(--act)); }
@@ -340,7 +344,8 @@ html:not(.js) .stage__mapwrap, html:not(.js) .loader, html:not(.js) .legend, htm
 
 .feature { position: relative; min-height: 92vh; display: flex; align-items: flex-end; color: rgba(255, 255, 255, .8); background: var(--space); }
 .feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(11, 26, 46, .88) 100%); }
+.feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 8%, rgba(11, 26, 46, .45) 38%, rgba(11, 26, 46, .92) 82%); }
+.feature__copy .h2 + p { margin-top: 18px; }
 .feature__copy { position: relative; z-index: 1; max-width: 640px; padding: 0 var(--gutter) clamp(48px, 8vh, 96px); margin-left: max(0px, calc((100vw - 1320px) / 2)); }
 .feature__copy p:last-child { margin-top: 18px; }
 

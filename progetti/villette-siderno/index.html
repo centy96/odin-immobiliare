@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Villette a Siderno | Odin Ita Immobiliare</title>
+  <meta name="description" content="Villette in vendita a Siderno (RC): tre livelli, 113 m² interni, due camere e studio, tre bagni, balconi e due terrazzi in copertura. Un progetto Odin Ita Immobiliare.">
+  <meta name="theme-color" content="#0B1A2E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Villette a Siderno — Odin Ita Immobiliare">
+  <meta property="og:image" content="img/facciata.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="progetto.css">
+  <script>document.documentElement.classList.add('js');
+    // a ogni apertura o aggiornamento la pagina riparte dall'inizio, così l'entrata della mappa si vede sempre
+    if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+</head>
+<body>
+  <!-- ================= BARRA IN ALTO ================= -->
+  <header class="bar" id="bar" data-theme="light">
+    <a class="bar__back" href="../../index.html#progetti" aria-label="Torna al sito di Odin Ita Immobiliare">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="bar__logo">
+        <img class="bar__logo-light" src="../../assets/logo/logo-orizzontale-negativo.svg" alt="Odin Ita Immobiliare" width="2607" height="820">
+        <img class="bar__logo-dark" src="../../assets/logo/logo-orizzontale.svg" alt="" width="2607" height="820" aria-hidden="true">
+      </span>
+    </a>
+    <a class="bar__cta" href="#contatti">Richiedi informazioni</a>
+  </header>
+
+  <main>
+    <!-- ================= STORIA A SCORRIMENTO =================
+         La scena resta ferma e lo scroll muove la "camera":
+         globo → Siderno → render frontale → vista dall'alto → planimetrie, stanza per stanza. -->
+    <section class="story" id="story" aria-label="Presentazione del progetto">
+      <div class="stage" id="stage">
+        <!-- Cartina vettoriale (MapLibre, disegnata dalla scheda grafica) + nomi in SVG -->
+        <div class="stage__mapwrap" id="map-wrap" aria-hidden="true">
+          <div class="stage__map" id="map"></div>
+          <svg class="stage__labels" focusable="false"><g id="m-labels"></g></svg>
+        </div>
+        <div class="legend" id="legend" aria-hidden="true">
+          <svg class="legend__north" viewBox="0 -13 20 40"><path d="M10 2 L16 26 L10 21 L4 26 Z"/><text x="10" y="-2">N</text></svg>
+          <div class="legend__scale"><span class="legend__bar" id="scale-bar"></span><span id="scale-txt">100 km</span></div>
+          <p class="legend__coord" id="coord">41°54′ N · 12°30′ E</p>
+        </div>
+
+        <div class="loader" id="loader" aria-hidden="true">
+          <img class="loader__logo" src="../../assets/logo/logo-orizzontale.svg" alt="" width="2607" height="820">
+          <p class="loader__txt">Preparo la mappa</p>
+          <span class="loader__track"><span class="loader__bar" id="loader-bar"></span></span>
+        </div>
+
+        <div class="intro-copy" id="intro-copy">
+          <p class="kicker">Odin Ita Immobiliare presenta</p>
+          <h1 class="intro-copy__title">Villette<br><em>a Siderno</em></h1>
+          <p class="intro-copy__hint">Scorri per scoprire dove</p>
+        </div>
+
+        <div class="pin" id="pin" aria-hidden="true">
+          <span class="pin__ring"></span><span class="pin__dot"></span>
+          <span class="pin__label">Siderno <small>(RC)</small></span>
+        </div>
+
+        <div class="stage__paper" id="paper" aria-hidden="true"></div>
+
+        <figure class="render" id="render">
+          <img src="img/facciata.jpg" alt="Render frontale delle villette: due unità affiancate su tre livelli, con balconi, terrazzi in copertura con pergolati e recinzione con cancelli" width="1600" height="960">
+        </figure>
+        <div class="render-copy" id="render-copy">
+          <p class="kicker">Siderno (RC) · In vendita</p>
+          <h2 class="render-copy__title">Tre livelli, <em>due terrazzi sul tetto.</em></h2>
+          <ul class="render-copy__facts">
+            <li><strong>113</strong> m² interni</li>
+            <li><strong>87</strong> m² tra balconi e terrazzi</li>
+            <li><strong>2</strong> camere + studio</li>
+            <li><strong>3</strong> bagni</li>
+          </ul>
+        </div>
+
+        <div class="plans" id="plans" aria-hidden="true">
+          <div class="plan" data-plan="0"><img src="img/pianta-terra.jpg" alt="" width="832" height="1280"></div>
+          <div class="plan" data-plan="1"><img src="img/pianta-primo.jpg" alt="" width="1073" height="1600"></div>
+          <div class="plan plan--drawing" data-plan="2"><img src="img/tavola-copertura.png" alt="" width="711" height="1134"></div>
+        </div>
+
+        <aside class="panel" id="panel" aria-live="polite">
+          <ol class="panel__floors" id="floors">
+            <li data-floor="0">Piano terra</li>
+            <li data-floor="1">Piano primo</li>
+            <li data-floor="2">Copertura</li>
+          </ol>
+          <div class="panel__body" id="panel-body">
+            <figure class="panel__photo"><img id="panel-photo-img" alt="" width="1312" height="800" decoding="async"></figure>
+            <h2 class="panel__name" id="panel-name"></h2>
+            <p class="panel__area" id="panel-area"></p>
+            <p class="panel__text" id="panel-text"></p>
+            <ul class="panel__list" id="panel-list"></ul>
+          </div>
+          <p class="panel__note">Superfici utili da progetto · render indicativi</p>
+        </aside>
+
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      </div>
+    </section>
+
+    <!-- ================= IN SINTESI ================= -->
+    <section class="summary" data-theme="light">
+      <div class="wrap">
+        <p class="kicker kicker--dark">In sintesi</p>
+        <h2 class="h2">Una casa su tre livelli, <em>pensata per vivere fuori.</em></h2>
+        <dl class="numbers">
+          <div><dt>Superficie interna</dt><dd><b class="count" data-to="113">113</b><span>m²</span></dd></div>
+          <div><dt>Balconi e terrazzi</dt><dd><b class="count" data-to="87">87</b><span>m²</span></dd></div>
+          <div><dt>Camere + studio</dt><dd><b class="count" data-to="2">2</b><span>+<b class="count" data-to="1">1</b></span></dd></div>
+          <div><dt>Bagni</dt><dd><b class="count" data-to="3">3</b></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= INTERNI ================= -->
+    <section class="feature" data-theme="dark">
+      <img src="img/interno.jpg" alt="Render del soggiorno: divano chiaro, zona pranzo con lampadario e porta finestra sul giardino, scala con parapetto in vetro" width="1312" height="800" loading="lazy">
+      <div class="feature__copy">
+        <p class="kicker">Piano terra</p>
+        <h2 class="h2 h2--light">Un unico grande spazio <em>di <b class="count" data-to="47.39">47,39</b> m².</em></h2>
+        <p>Cucina, pranzo e soggiorno insieme, senza pareti a dividerli: tutta la zona giorno è un solo ambiente luminoso, aperto sul giardino, con la scala che sale verso la zona notte e i terrazzi.</p>
+      </div>
+    </section>
+
+    <!-- ================= GLI INTERNI (slideshow a scorrimento) ================= -->
+    <section class="rooms-gallery" data-theme="light" aria-label="Gli interni">
+      <div class="ss" id="ss" style="--n:6">
+        <div class="ss__sticky">
+          <div class="wrap ss__head">
+            <div>
+              <p class="kicker kicker--dark">Gli interni</p>
+              <h2 class="h2">Dentro casa, <em>come sarà viverci.</em></h2>
+            </div>
+            <p class="rooms-gallery__note">Render d'arredo indicativi. Scorri per sfogliare, tocca una foto per vederla a schermo intero.</p>
+          </div>
+          <div class="ss__viewport" id="ss-viewport">
+            <div class="ss__track" id="ss-track">
+              <figure class="ss__slide" data-name="Soggiorno" data-floor="Piano terra" style="--i:0"><button type="button" aria-label="Soggiorno: apri a schermo intero"><img src="img/interno-soggiorno.jpg" alt="Render del soggiorno: divano chiaro con chaise longue, tappeto geometrico, scala con ringhiera e zona pranzo verso il giardino" width="1204" height="857"></button></figure>
+              <figure class="ss__slide" data-name="Cucina e pranzo" data-floor="Piano terra" style="--i:1"><button type="button" aria-label="Cucina e pranzo: apri a schermo intero"><img src="img/interno-cucina.jpg" alt="Render della cucina: mobili in legno e bianco, piano in marmo, tavolo da pranzo in marmo con sedie imbottite e lampadario a sfere" width="1216" height="864"></button></figure>
+              <figure class="ss__slide" data-name="Camera matrimoniale" data-floor="Piano primo" style="--i:2"><button type="button" aria-label="Camera matrimoniale: apri a schermo intero"><img src="img/interno-camera.jpg" alt="Render della camera matrimoniale: testiera imbottita a riquadri, lampade a sospensione ambrate, cassettiera in legno" width="1312" height="800" loading="lazy"></button></figure>
+              <figure class="ss__slide" data-name="Studio" data-floor="Piano primo" style="--i:3"><button type="button" aria-label="Studio: apri a schermo intero"><img src="img/interno-studio.jpg" alt="Render dello studio: scrivania doppia con due postazioni, pensili verdi, divano grigio e grande finestra" width="1312" height="800" loading="lazy"></button></figure>
+              <figure class="ss__slide" data-name="Bagno" data-floor="Piano primo" style="--i:4"><button type="button" aria-label="Bagno: apri a schermo intero"><img src="img/interno-bagno.jpg" alt="Render del bagno: doccia con vetro, rivestimento effetto marmo, mobile lavabo blu e specchio ad arco" width="1344" height="800" loading="lazy"></button></figure>
+              <figure class="ss__slide" data-name="Camera 1" data-floor="Piano primo" style="--i:5"><button type="button" aria-label="Camera 1: apri a schermo intero"><img src="img/interno-camera-1.jpg" alt="Render della seconda camera: letto singolo, scrivania con mensole e porta finestra sul balcone" width="1344" height="800" loading="lazy"></button></figure>
+            </div>
+          </div>
+          <div class="wrap ss__bar">
+            <p class="ss__cap" aria-live="polite"><span class="ss__num" id="ss-num">01</span><span class="ss__of">/ 06</span><b id="ss-name">Soggiorno</b><span class="ss__floor" id="ss-floor">Piano terra</span></p>
+            <div class="ss__nav">
+              <button type="button" class="ss__btn" id="ss-prev" aria-label="Foto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="ss__btn" id="ss-next" aria-label="Foto successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="wrap"><div class="ss__progress" aria-hidden="true"><i id="ss-progress"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERIA ================= -->
+    <section class="gallery" data-theme="light">
+      <div class="wrap">
+        <p class="kicker kicker--dark">Il progetto</p>
+        <h2 class="h2">Due villette affiancate, <em>ognuna con il suo ingresso.</em></h2>
+      </div>
+      <div class="gallery__grid">
+        <figure><img src="img/prospettiva-1.jpg" alt="Render in prospettiva dalla strada: le villette con recinzione, cancelli e posti auto" width="1600" height="960" loading="lazy"><figcaption>Vista dalla strada</figcaption></figure>
+        <figure><img src="img/prospettiva-2.jpg" alt="Render in prospettiva del lato giardino, con ombrelloni e alberi in fiore" width="1600" height="960" loading="lazy"><figcaption>Il lato giardino</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= SUPERFICI E TAVOLE ================= -->
+    <section class="specs" data-theme="light">
+      <div class="wrap specs__grid">
+        <div>
+          <p class="kicker kicker--dark">Superfici</p>
+          <h2 class="h2">Stanza <em>per stanza.</em></h2>
+          <p class="specs__note">Superfici utili nette ricavate dalle piante di progetto (non in scala). Valori indicativi.</p>
+        </div>
+        <div class="tables">
+          <table>
+            <caption>Piano terra</caption>
+            <tbody>
+              <tr><th scope="row">Cucina + soggiorno <small>(unico ambiente)</small></th><td>47,39 m²</td></tr>
+              <tr><th scope="row">Ripostiglio</th><td>3,80 m²</td></tr>
+              <tr><th scope="row">Bagno</th><td>3,45 m²</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Piano primo</caption>
+            <tbody>
+              <tr><th scope="row">Camera</th><td>14,06 m²</td></tr>
+              <tr><th scope="row">Camera 1</th><td>11,00 m²</td></tr>
+              <tr><th scope="row">Studio</th><td>9,53 m²</td></tr>
+              <tr><th scope="row">Cabina armadio</th><td>4,41 m²</td></tr>
+              <tr><th scope="row">Bagno</th><td>4,09 m²</td></tr>
+              <tr><th scope="row">Bagno 1</th><td>3,96 m²</td></tr>
+              <tr><th scope="row">Disimpegno</th><td>3,56 m²</td></tr>
+              <tr><th scope="row">Balconi</th><td>9,63 + 7,94 m²</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Copertura</caption>
+            <tbody>
+              <tr><th scope="row">Terrazzi</th><td>35,20 + 34,15 m²</td></tr>
+              <tr><th scope="row">Locale tecnico</th><td>4,37 m²</td></tr>
+              <tr><th scope="row">Disimpegno</th><td>3,43 m²</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="drawings">
+          <figure><img src="img/tavola-terra.png" alt="Pianta del piano terra con cucina-soggiorno, ripostiglio, bagno e posto auto" width="1257" height="1639" loading="lazy"><figcaption>Pianta piano terra</figcaption></figure>
+          <figure><img src="img/tavola-primo.png" alt="Pianta del piano primo con due camere, studio, due bagni, cabina armadio e balconi" width="688" height="1134" loading="lazy"><figcaption>Pianta piano primo</figcaption></figure>
+          <figure><img src="img/tavola-copertura.png" alt="Pianta della copertura con due terrazzi, locale tecnico e scala" width="711" height="1134" loading="lazy"><figcaption>Pianta copertura</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATTI ================= -->
+    <section class="contact" id="contatti" data-theme="dark">
+      <div class="wrap contact__inner">
+        <p class="kicker">Ti interessa?</p>
+        <h2 class="h2 h2--light">Vieni a vedere il progetto <em>a Siderno.</em></h2>
+        <div class="contact__actions">
+          <a class="btn" href="tel:+390000000000">Chiama [+39 000 000 0000]</a>
+          <a class="btn btn--line" href="mailto:[info@tuodominio.it]?subject=Villette%20a%20Siderno">Scrivi un'email</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <div class="wrap foot__inner">
+          <a href="../../index.html"><img src="../../assets/logo/logo-orizzontale-negativo.svg" alt="Odin Ita Immobiliare SRL" width="2607" height="820" loading="lazy"></a>
+          <p>Odin Ita Immobiliare SRL · 89048 Siderno (RC) · P.IVA [00000000000]<br>Immagini: render indicativi di progetto. Cartografia: Natural Earth; confini ISTAT (CC-BY 4.0); mappa con MapLibre.</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto a schermo intero">
+    <figure class="lightbox__fig"><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+    <button type="button" class="lightbox__btn lightbox__btn--close" id="lb-close" aria-label="Chiudi">×</button>
+    <button type="button" class="lightbox__btn lightbox__btn--prev" id="lb-prev" aria-label="Foto precedente">‹</button>
+    <button type="button" class="lightbox__btn lightbox__btn--next" id="lb-next" aria-label="Foto successiva">›</button>
+  </dialog>
+
+  <script src="../../assets/vendor/maplibre/maplibre-gl.js" defer></script>
+  <script src="data/mondo.js" defer></script>
+  <script src="progetto.js" defer></script>
+</body>
+</html>

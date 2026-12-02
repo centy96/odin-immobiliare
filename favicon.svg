@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 5 880 880" width="880" height="880">
+  <title>Odin Ita — icona</title>
+  <g id="icona">
+    <g id="edificio-a">
+      <polygon fill="#16304E" points="58,312 174.5,247 174.5,520.7 156,530.5 156,855 58,855"/>
+      <polygon fill="#B8924F" points="174,247 255,292 255,476.7 174,520.7"/>
+    </g>
+    <g id="edificio-b">
+      <polygon fill="#16304E" points="277,107 405,35 405,168 362,190.3 362,418.6 277,464.8"/>
+    </g>
+    <g id="edificio-c">
+      <polygon fill="#B8924F" points="378,200 478,148 568,200 568,410.3 462,472.8 462,623.9 395,587.2 395,400.7 378,409.9"/>
+    </g>
+    <g id="edificio-d">
+      <polygon fill="#16304E" points="172,540 396,418 396,587.5 262,660 262,855 172,855"/>
+    </g>
+    <g id="edificio-f">
+      <polygon fill="#16304E" points="478,482 600.5,410 600.5,855 528,855 528,660 478,632.6"/>
+      <polygon fill="#B8924F" points="600,410 722,480 722,855 600,855"/>
+    </g>
+    <g id="edificio-e">
+      <polygon fill="#B8924F" points="278,672 395.5,608 395.5,855 278,855"/>
+      <polygon fill="#16304E" points="395,608 512,672 512,855 395,855"/>
+    </g>
+  </g>
+</svg>

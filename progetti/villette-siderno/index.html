@@ -12,8 +12,8 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203f">
-  <link rel="stylesheet" href="progetto.css?v=20261203f">
+  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203h">
+  <link rel="stylesheet" href="progetto.css?v=20261203h">
   <script>document.documentElement.classList.add('js');
     // a ogni apertura o aggiornamento la pagina riparte dall'inizio, così l'entrata della mappa si vede sempre
     if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -190,33 +190,85 @@
         <path class="wave wave--2" d="M0 78 Q 60 58 120 78 T 240 78 T 360 78 T 480 78 T 600 78 T 720 78 T 840 78 T 960 78 T 1080 78 T 1200 78 T 1320 78 T 1440 78 T 1560 78 T 1680 78 T 1800 78 T 1920 78 T 2040 78 T 2160 78 T 2280 78 T 2400 78 T 2520 78 T 2640 78 T 2760 78 T 2880 78 V120 H0 Z"/>
       </svg>
       <div class="wrap place__inner">
-        <div class="place__head">
-          <p class="kicker">Il luogo</p>
-          <h2 class="h2 h2--light" id="place-t">Siderno, vivere <em>a due passi dal mare.</em></h2>
-          <p class="place__lead">Sulla costa ionica della Calabria, nel cuore della Locride: una cittadina viva tutto l'anno, dove il mare fa parte della giornata e non solo delle vacanze. Inverni miti, estati lunghe, il lungomare per la passeggiata della sera.</p>
+        <div class="place__top">
+          <div class="place__head">
+            <p class="kicker">Il luogo</p>
+            <h2 class="h2 h2--light" id="place-t">Siderno, vivere <em>a due passi dal mare.</em></h2>
+            <p class="place__lead">Sulla costa ionica della Calabria, nel cuore della Locride: una cittadina viva tutto l'anno, dove il mare fa parte della giornata e non solo delle vacanze. Inverni miti, estati lunghe, il lungomare per la passeggiata della sera.</p>
+            <dl class="place__coord">
+              <div><dt>Latitudine</dt><dd>38°16′ N</dd></div>
+              <div><dt>Longitudine</dt><dd>16°18′ E</dd></div>
+              <div><dt>Affaccio</dt><dd>Mar Ionio</dd></div>
+            </dl>
+          </div>
+          <figure class="dawn" aria-hidden="true">
+            <div class="dawn__art"><svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="dawn-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0B1A2E"/><stop offset=".45" stop-color="#1D3557"/><stop offset=".78" stop-color="#6F6A72"/><stop offset="1" stop-color="#D9B27A"/>
+                </linearGradient>
+                <linearGradient id="dawn-sea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2A4466"/><stop offset=".5" stop-color="#16304E"/><stop offset="1" stop-color="#0B1A2E"/>
+                </linearGradient>
+                <radialGradient id="dawn-glow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#F3D9A4" stop-opacity=".75"/><stop offset=".4" stop-color="#D2B57F" stop-opacity=".28"/><stop offset="1" stop-color="#D2B57F" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="dawn-sun" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FBEBC8"/><stop offset="1" stop-color="#E2B36A"/>
+                </linearGradient>
+                <clipPath id="dawn-above"><rect width="640" height="330"/></clipPath>
+              </defs>
+              <rect width="640" height="330" fill="url(#dawn-sky)"/>
+              <g class="dawn__stars" fill="#fff">
+                <circle cx="62" cy="48" r="1.2"/><circle cx="148" cy="92" r=".9"/><circle cx="236" cy="36" r="1.1"/><circle cx="318" cy="76" r=".8"/><circle cx="402" cy="28" r="1.2"/><circle cx="528" cy="64" r="1"/><circle cx="590" cy="118" r=".8"/><circle cx="96" cy="150" r=".8"/><circle cx="470" cy="132" r=".9"/>
+              </g>
+              <g class="dawn__rise" clip-path="url(#dawn-above)">
+                <circle class="dawn__glow" cx="420" cy="330" r="190" fill="url(#dawn-glow)"/>
+                <circle cx="420" cy="330" r="44" fill="url(#dawn-sun)"/>
+              </g>
+              <path class="dawn__cape" d="M0 268 C 40 252 70 238 104 244 C 140 250 160 236 196 246 C 230 256 262 270 300 318 L 312 330 H0 Z" fill="#12263F"/>
+              <path d="M0 290 C 50 280 96 284 140 296 C 180 307 220 316 262 330 H0 Z" fill="#0E2036"/>
+              <rect y="330" width="640" height="230" fill="url(#dawn-sea)"/>
+              <g class="dawn__glint" stroke="#F1D39C" stroke-linecap="round">
+                <path d="M392 342h56" stroke-width="3"/><path d="M380 356h80" stroke-width="2.4"/><path d="M398 371h46" stroke-width="2.2"/>
+                <path d="M372 388h92" stroke-width="1.8"/><path d="M402 406h40" stroke-width="1.6"/><path d="M386 426h70" stroke-width="1.4"/><path d="M408 450h30" stroke-width="1.2"/>
+              </g>
+              <g class="dawn__swell" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2">
+                <path d="M-80 470 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+                <path d="M-80 510 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+                <path d="M-80 545 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+              </g>
+              <line x1="0" y1="330.5" x2="640" y2="330.5" stroke="rgba(241,211,156,.55)"/>
+            </svg></div>
+            <figcaption>L'alba sullo Ionio <span>Siderno guarda a est: il sole sorge dal mare</span></figcaption>
+          </figure>
         </div>
-        <ul class="place__grid">
+        <ol class="place__grid">
           <li class="place__item">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26c4-4 8-4 12 0s8 4 12 0 8-4 8-4M4 33c4-4 8-4 12 0s8 4 12 0 8-4 8-4M28 8a6 6 0 1 1 0 .01"/></svg>
+            <span class="place__num">01</span>
             <h3>Il mare</h3>
             <p>Le spiagge dello Ionio e il lungomare, da vivere a piedi o in bicicletta. Bagni da maggio a ottobre, tramonti e passeggiate per il resto dell'anno.</p>
+            <span class="place__tag">Spiagge · lungomare</span>
           </li>
           <li class="place__item">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34h28M9 34V18l6-5 6 5v16M21 34V14l7-6 6 6v20M13 24h4M25 20h4M25 27h4"/></svg>
+            <span class="place__num">02</span>
             <h3>La città</h3>
             <p>Negozi, ristoranti, scuole e servizi a portata di mano. La stazione sulla linea ferroviaria jonica e la statale 106 collegano tutta la costa.</p>
+            <span class="place__tag">Servizi · stazione · SS 106</span>
           </li>
           <li class="place__item">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34h32M8 34V20h24v14M6 20l14-10 14 10M12 34v-9M18 34v-9M24 34v-9M30 34v-9"/></svg>
+            <span class="place__num">03</span>
             <h3>Storia e borghi</h3>
             <p>In collina il borgo antico di Siderno Superiore. Vicino, il parco archeologico di Locri Epizefiri e Gerace, uno dei borghi più belli d'Italia.</p>
+            <span class="place__tag">Siderno Superiore · Locri · Gerace</span>
           </li>
           <li class="place__item">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33l11-17 7 10 5-7 11 14zM14 16l3 5M30 10a3 3 0 1 1 0 .01"/></svg>
+            <span class="place__num">04</span>
             <h3>Mare e monti</h3>
             <p>Alle spalle, le montagne dell'Aspromonte: sentieri, boschi e paesi dell'entroterra a breve distanza dalla spiaggia.</p>
+            <span class="place__tag">Aspromonte · entroterra</span>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -330,8 +382,8 @@
     <button type="button" class="lightbox__btn lightbox__btn--next" id="lb-next" aria-label="Foto successiva">›</button>
   </dialog>
 
-  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203f" defer></script>
-  <script src="data/mondo.js?v=20261203f" defer></script>
-  <script src="progetto.js?v=20261203f" defer></script>
+  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203h" defer></script>
+  <script src="data/mondo.js?v=20261203h" defer></script>
+  <script src="progetto.js?v=20261203h" defer></script>
 </body>
 </html>

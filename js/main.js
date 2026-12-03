@@ -26,6 +26,15 @@
     if (goTo) setTimeout(function () {
       goTo.scrollIntoView({ behavior: 'smooth', block: 'start' });
       history.replaceState(null, '', window.__odinGoTo);
+      // le immagini sopra possono caricarsi durante lo scorrimento e spostare la sezione: si ricorregge
+      var tries = 0;
+      (function fix() {
+        setTimeout(function () {
+          var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+          if (Math.abs(goTo.getBoundingClientRect().top - pad) > 6) goTo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (++tries < 3) fix();
+        }, 1100);
+      })();
     }, 700);
     setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1400);
   }

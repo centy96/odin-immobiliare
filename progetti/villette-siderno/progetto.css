@@ -369,7 +369,6 @@ html:not(.js) .stage__mapwrap, html:not(.js) .loader, html:not(.js) .legend, htm
 .gallery figcaption, .drawings figcaption { margin-top: 14px; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 760px) { .gallery__grid { grid-template-columns: 1fr; } .gallery figure:nth-child(2) { margin-top: 0; } }
 
-.specs { padding-top: 0; }
 .specs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); padding-top: clamp(88px, 11vw, 150px); border-top: 1px solid var(--line); }
 .specs__note { margin-top: 20px; color: var(--muted); font-size: .92rem; max-width: 24em; }
 .tables { display: grid; gap: 40px; }
@@ -394,7 +393,7 @@ html:not(.js) .stage__mapwrap, html:not(.js) .loader, html:not(.js) .legend, htm
 /* ==========================================================================
    DISEGNO TECNICO ANIMATO + SCHEDA PDF
    ========================================================================== */
-.td { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(64px, 8vw, 110px); }
+.td { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .td__sheet { margin: 0; background: var(--white); border: 1px solid var(--line); padding: clamp(12px, 2vw, 24px); box-shadow: 0 30px 60px -40px rgba(11, 26, 46, .35); }
 .td__svg { display: block; width: 100%; height: auto; max-height: 78vh; margin: 0 auto; }
 .td__grid { fill: url(#td-grid); }

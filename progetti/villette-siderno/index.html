@@ -12,8 +12,8 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203k">
-  <link rel="stylesheet" href="progetto.css?v=20261203k">
+  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203n">
+  <link rel="stylesheet" href="progetto.css?v=20261203n">
   <script>document.documentElement.classList.add('js');
     // a ogni apertura o aggiornamento la pagina riparte dall'inizio, così l'entrata della mappa si vede sempre
     if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -201,46 +201,9 @@
               <div><dt>Affaccio</dt><dd>Mar Ionio</dd></div>
             </dl>
           </div>
-          <figure class="dawn" aria-hidden="true">
-            <div class="dawn__art"><svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="dawn-sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#0B1A2E"/><stop offset=".45" stop-color="#1D3557"/><stop offset=".78" stop-color="#6F6A72"/><stop offset="1" stop-color="#D9B27A"/>
-                </linearGradient>
-                <linearGradient id="dawn-sea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2A4466"/><stop offset=".5" stop-color="#16304E"/><stop offset="1" stop-color="#0B1A2E"/>
-                </linearGradient>
-                <radialGradient id="dawn-glow" cx=".5" cy=".5" r=".5">
-                  <stop offset="0" stop-color="#F3D9A4" stop-opacity=".75"/><stop offset=".4" stop-color="#D2B57F" stop-opacity=".28"/><stop offset="1" stop-color="#D2B57F" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="dawn-sun" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#FBEBC8"/><stop offset="1" stop-color="#E2B36A"/>
-                </linearGradient>
-                <clipPath id="dawn-above"><rect width="640" height="330"/></clipPath>
-              </defs>
-              <rect width="640" height="330" fill="url(#dawn-sky)"/>
-              <g class="dawn__stars" fill="#fff">
-                <circle cx="62" cy="48" r="1.2"/><circle cx="148" cy="92" r=".9"/><circle cx="236" cy="36" r="1.1"/><circle cx="318" cy="76" r=".8"/><circle cx="402" cy="28" r="1.2"/><circle cx="528" cy="64" r="1"/><circle cx="590" cy="118" r=".8"/><circle cx="96" cy="150" r=".8"/><circle cx="470" cy="132" r=".9"/>
-              </g>
-              <g class="dawn__rise" clip-path="url(#dawn-above)">
-                <circle class="dawn__glow" cx="420" cy="330" r="190" fill="url(#dawn-glow)"/>
-                <circle cx="420" cy="330" r="44" fill="url(#dawn-sun)"/>
-              </g>
-              <path class="dawn__cape" d="M0 268 C 40 252 70 238 104 244 C 140 250 160 236 196 246 C 230 256 262 270 300 318 L 312 330 H0 Z" fill="#12263F"/>
-              <path d="M0 290 C 50 280 96 284 140 296 C 180 307 220 316 262 330 H0 Z" fill="#0E2036"/>
-              <rect y="330" width="640" height="230" fill="url(#dawn-sea)"/>
-              <g class="dawn__glint" stroke="#F1D39C" stroke-linecap="round">
-                <path d="M392 342h56" stroke-width="3"/><path d="M380 356h80" stroke-width="2.4"/><path d="M398 371h46" stroke-width="2.2"/>
-                <path d="M372 388h92" stroke-width="1.8"/><path d="M402 406h40" stroke-width="1.6"/><path d="M386 426h70" stroke-width="1.4"/><path d="M408 450h30" stroke-width="1.2"/>
-              </g>
-              <g class="dawn__swell" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2">
-                <path d="M-80 470 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
-                <path d="M-80 510 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
-                <path d="M-80 545 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
-              </g>
-              <line x1="0" y1="330.5" x2="640" y2="330.5" stroke="rgba(241,211,156,.55)"/>
-            </svg></div>
-            <figcaption>L'alba sullo Ionio <span>Siderno guarda a est: il sole sorge dal mare</span></figcaption>
+          <figure class="dawn">
+            <div class="dawn__art"><img src="img/siderno-mare.jpg" alt="Siderno vista dall'alto: la città, il lungomare, la spiaggia con gli ombrelloni e il Mar Ionio" width="859" height="644" loading="lazy" decoding="async"></div>
+            <figcaption>Siderno e il Mar Ionio <span>La città, il lungomare e la spiaggia</span></figcaption>
           </figure>
         </div>
         <ol class="place__grid">
@@ -345,9 +308,9 @@
     <button type="button" class="lightbox__btn lightbox__btn--next" id="lb-next" aria-label="Foto successiva">›</button>
   </dialog>
 
-  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203k" defer></script>
-  <script src="data/mondo.js?v=20261203k" defer></script>
+  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203n" defer></script>
+  <script src="data/mondo.js?v=20261203n" defer></script>
   <script src="../../js/ancore.js?v=20261203m" defer></script>
-  <script src="progetto.js?v=20261203k" defer></script>
+  <script src="progetto.js?v=20261203n" defer></script>
 </body>
 </html>

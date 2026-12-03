@@ -26,8 +26,8 @@
   var STEPS = [
     // piano terra (pianta-terra.jpg)
     { plan: 0, rect: [8.5, 50, 68.5, 94], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
-    { plan: 0, rect: [20, 9, 69, 31.5], name: 'Pranzo', photo: 'img/interno.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Il tavolo da sei, tra la cucina e il soggiorno, accanto alla finestra sul giardino.' },
-    { plan: 0, rect: [51, 5.5, 91, 40], cut: [51, 5.5, 74, 33.5], label: [79, 42], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Cucina ad angolo, a vista sulla zona pranzo: piano di lavoro, piano cottura, lavello e colonna forno.' },
+    // cucina e zona pranzo: un'unica tappa (la parte in basso a sinistra è passaggio verso il soggiorno)
+    { plan: 0, rect: [20, 5.5, 91, 40], cut: [20, 31.5, 51, 40], label: [49, 45], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'con zona pranzo', area: 'con la zona pranzo, nello stesso open space', text: 'Cucina ad angolo con piano di lavoro, piano cottura, lavello e colonna forno, e accanto il tavolo da sei vicino alla finestra sul giardino.' },
     { plan: 0, rect: [51, 40, 91, 49.5], name: 'Scala interna', area: '', text: 'Collega i tre livelli della casa, fino ai terrazzi in copertura.' },
     { plan: 0, rect: [69.5, 49.5, 90.5, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
     { plan: 0, rect: [69.5, 73, 91, 94], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },

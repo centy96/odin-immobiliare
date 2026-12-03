@@ -181,25 +181,33 @@ html { scroll-snap-type: y proximity; }
 .plan { position: absolute; opacity: 0; overflow: hidden; transform-origin: 50% 60%; will-change: transform, opacity; }
 .plan img { width: 100%; height: 100%; mix-blend-mode: multiply; }
 .plan--drawing img { filter: contrast(1.05); }
+.plan-mask { position: absolute; background: #FBFBFA; }
 /* riflettore: un solo riquadro per pianta che scivola da una stanza all'altra */
 .spot {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;
   border: 2px solid var(--gold); background: rgba(184, 146, 79, .07);
   box-shadow: 0 0 0 200vmax rgba(245, 241, 234, .64);   /* schiarisce il resto della pianta */
 }
-.spot-cut {
-  position: absolute; opacity: 0; pointer-events: none; z-index: 1;
-  background: rgba(245, 241, 234, .9); border-left: 2px solid var(--gold); border-top: 2px solid var(--gold);
-}
+/* angolo velato delle stanze a L: il bordo d'oro corre sui lati interni della stanza */
+.spot-cut { position: absolute; opacity: 0; pointer-events: none; z-index: 1; background: rgba(245, 241, 234, .64); }
+.spot-cut.is-l { border-right: 2px solid var(--gold); }
+.spot-cut.is-r { border-left: 2px solid var(--gold); }
+.spot-cut.is-t { border-bottom: 2px solid var(--gold); }
+.spot-cut.is-b { border-top: 2px solid var(--gold); }
 /* stanze: contorno tratteggiato + etichetta con nome e m² */
 .room { position: absolute; opacity: 0; pointer-events: none; --act: 0; }
-.room::before { content: ""; position: absolute; inset: 0; border: 1px dashed rgba(138, 107, 51, .7); opacity: calc(1 - var(--act)); }
+.room::before { content: ""; position: absolute; inset: 0; border: 1px dashed rgba(138, 107, 51, .7); opacity: calc(1 - var(--act)); clip-path: var(--clip, none); }
 .room__tag {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap;
   display: grid; justify-items: center; gap: 2px; padding: 6px 10px 7px;
   background: var(--navy); color: var(--white); box-shadow: 0 6px 18px -8px rgba(11, 26, 46, .6);
   scale: calc(.92 + .08 * var(--act));
 }
+.room__tag.is-wrap { white-space: normal; text-align: center; }
+.room__tag.is-vert { rotate: -90deg; padding: 3px 8px 4px; gap: 0; }
+.room__tag.is-mini { padding: 3px 5px 4px; gap: 0; }
+.room__tag.is-mini b { font-size: .5rem; letter-spacing: .05em; }
+.room__tag.is-mini small { font-size: .7rem; }
 .room__tag b { font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .room__tag small { font-family: var(--serif); font-style: italic; font-size: .92rem; letter-spacing: .02em; color: var(--gold-soft); }
 

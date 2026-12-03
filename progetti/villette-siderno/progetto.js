@@ -20,27 +20,34 @@
     endSpanKm: 36
   };
 
-  // Stanze: rettangoli in % sull'immagine della pianta [sinistra, alto, destra, basso]
+  // Stanze: rettangoli in % sull'immagine della pianta [sinistra, alto, destra, basso], misurati sulle piante.
+  // cut = angolo del rettangolo che NON fa parte della stanza (stanze a L): resta velato.
+  // label = posizione dell'etichetta in % del riquadro (se manca, al centro).
   var STEPS = [
     // piano terra (pianta-terra.jpg)
-    { plan: 0, rect: [8, 39.5, 68.5, 94.5], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
-    { plan: 0, rect: [8, 3, 91, 39.5], name: 'Cucina e pranzo', photo: 'img/interno-cucina.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Cucina a vista e tavolo da sei, nello stesso ambiente del soggiorno.' },
+    { plan: 0, rect: [8.5, 50, 68.5, 94], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
+    { plan: 0, rect: [20, 9, 69, 31.5], name: 'Pranzo', photo: 'img/interno.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Il tavolo da sei, tra la cucina e il soggiorno, accanto alla finestra sul giardino.' },
+    { plan: 0, rect: [51, 5.5, 91, 40], cut: [51, 5.5, 74, 33.5], label: [79, 42], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'open space', area: 'nello stesso open space', text: 'Cucina ad angolo, a vista sulla zona pranzo: piano di lavoro, piano cottura, lavello e colonna forno.' },
     { plan: 0, rect: [51, 40, 91, 49.5], name: 'Scala interna', area: '', text: 'Collega i tre livelli della casa, fino ai terrazzi in copertura.' },
-    { plan: 0, rect: [69, 49.5, 91, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
-    { plan: 0, rect: [69, 72.5, 91, 94.5], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },
+    { plan: 0, rect: [69.5, 49.5, 90.5, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
+    { plan: 0, rect: [69.5, 73, 91, 94], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },
     // piano primo (pianta-primo.jpg)
-    { plan: 1, rect: [9.8, 6, 58.7, 39.4], name: 'Camera', photo: 'img/interno-camera.jpg', area: '14,06 m²', text: 'Camera matrimoniale, affacciata sul balcone da 7,94 m².' },
+    { plan: 1, rect: [10, 6, 59.5, 39.5], name: 'Camera', photo: 'img/interno-camera.jpg', area: '14,06 m²', text: 'Camera matrimoniale, affacciata sul balcone da 7,94 m².' },
     { plan: 1, rect: [60, 6, 89, 22], name: 'Bagno 1', photo: 'img/interno-bagno.jpg', area: '3,96 m²', text: 'Bagno con doccia.' },
-    { plan: 1, rect: [56, 23, 89, 39.4], name: 'Cabina armadio', area: '4,41 m²', text: 'Un guardaroba dedicato, accanto alla camera.' },
-    { plan: 1, rect: [38.7, 40, 51.7, 68], name: 'Disimpegno', area: '3,56 m²', text: 'Distribuisce le stanze della zona notte.' },
-    { plan: 1, rect: [12, 40, 38, 58.5], name: 'Bagno', area: '4,09 m²', text: 'Secondo bagno con doccia.' },
-    { plan: 1, rect: [12.6, 59.4, 48.5, 92.5], name: 'Studio', photo: 'img/interno-studio.jpg', area: '9,53 m²', text: 'Studio o terza camera, con affaccio sul balcone.' },
-    { plan: 1, rect: [49.4, 59.4, 88.5, 92.5], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '11,00 m²', text: 'Seconda camera, con accesso al balcone da 9,63 m².' },
+    { plan: 1, rect: [60, 23, 89, 39.5], name: 'Cabina armadio', area: '4,41 m²', text: 'Un guardaroba dedicato, accanto alla camera.' },
+    { plan: 1, rect: [38.5, 40, 52, 68], name: 'Disimpegno', area: '3,56 m²', text: 'Distribuisce le stanze della zona notte.' },
+    { plan: 1, rect: [12.5, 40, 38.5, 58.5], name: 'Bagno', area: '4,09 m²', text: 'Secondo bagno con doccia.' },
+    { plan: 1, rect: [12.5, 59.5, 48.5, 92.5], cut: [38.5, 59.5, 48.5, 69], name: 'Studio', photo: 'img/interno-studio.jpg', area: '9,53 m²', text: 'Studio o terza camera, con affaccio sul balcone.' },
+    { plan: 1, rect: [49.5, 59.5, 88.5, 92.5], cut: [49.5, 59.5, 55.5, 69], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '11,00 m²', text: 'Seconda camera, con accesso al balcone da 9,63 m².' },
     // copertura (tavola-copertura.png)
-    { plan: 2, rect: [3, 2, 97, 39], name: 'Terrazzo', area: '34,15 m²', text: 'Il primo dei due terrazzi sul tetto: spazio all\'aperto per pranzi, relax e verde.' },
-    { plan: 2, rect: [15, 39.5, 94, 60], name: 'Locale tecnico', tag: '4,37 + 3,43 m²', area: '4,37 m² + disimpegno 3,43 m²', text: 'Il locale tecnico e il disimpegno con l\'arrivo della scala.' },
-    { plan: 2, rect: [3, 60, 97, 98], name: 'Terrazzo', area: '35,20 m²', text: 'Il secondo terrazzo: in tutto quasi 70 m² all\'aperto, sopra la casa.' }
+    { plan: 2, rect: [4.5, 3.5, 94.5, 39.5], cut: [70.5, 3.5, 94.5, 11], label: [55.3, 51.4], name: 'Terrazzo', area: '34,15 m²', text: 'Il primo dei due terrazzi sul tetto: spazio all\'aperto per pranzi, relax e verde.' },
+    { plan: 2, rect: [20.5, 41.5, 43.5, 59], name: 'Locale tecnico', area: '4,37 m²', text: 'Il locale per gli impianti della casa.' },
+    { plan: 2, rect: [44.5, 40.5, 57.5, 59.5], name: 'Disimpegno', area: '3,43 m²', text: 'L\'arrivo della scala, con le porte sui due terrazzi.' },
+    { plan: 2, rect: [5, 60.5, 94.5, 97.5], label: [55, 50], name: 'Terrazzo', area: '35,20 m²', text: 'Il secondo terrazzo: in tutto quasi 70 m² all\'aperto, sopra la casa.' }
   ];
+
+  // scritte già stampate sulla tavola della copertura, coperte perché le sostituiscono le etichette (in %)
+  var MASKS = { 2: [[26.5, 46, 37, 53], [49.5, 44, 60, 48.8], [48.5, 19.5, 60.5, 24.2], [48.5, 76.4, 60.5, 81]] };
 
   // Vista d'insieme di ogni piano, mostrata prima delle singole stanze
   var FLOORS = [
@@ -96,6 +103,15 @@
   })();
 
   // stanze: contorno + etichetta (nome e m²) per ogni stanza, più un "riflettore" per pianta
+  Object.keys(MASKS).forEach(function (pi) {
+    MASKS[pi].forEach(function (m) {
+      var el = document.createElement('div');
+      el.className = 'plan-mask';
+      el.style.left = m[0] + '%'; el.style.top = m[1] + '%';
+      el.style.width = (m[2] - m[0]) + '%'; el.style.height = (m[3] - m[1]) + '%';
+      plans[pi].appendChild(el);
+    });
+  });
   var spots = plans.map(function (p) {
     var el = document.createElement('div');
     el.className = 'spot';
@@ -109,6 +125,18 @@
     p.appendChild(el);
     return el;
   });
+  // angolo tagliato di una stanza a L: da che parte sta
+  function cutSide(r, c) { return { left: c[0] <= r[0] + 0.01, top: c[1] <= r[1] + 0.01 }; }
+  function lShape(r, c) {
+    var w = r[2] - r[0], h = r[3] - r[1];
+    var x0 = (c[0] - r[0]) / w * 100, x1 = (c[2] - r[0]) / w * 100, y0 = (c[1] - r[1]) / h * 100, y1 = (c[3] - r[1]) / h * 100;
+    var sd = cutSide(r, c), pts;
+    if (sd.top && sd.left) pts = [[x1, 0], [100, 0], [100, 100], [0, 100], [0, y1], [x1, y1]];
+    else if (sd.top) pts = [[0, 0], [x0, 0], [x0, y1], [100, y1], [100, 100], [0, 100]];
+    else if (sd.left) pts = [[0, 0], [100, 0], [100, 100], [x1, 100], [x1, y0], [0, y0]];
+    else pts = [[0, 0], [100, 0], [100, y0], [x0, y0], [x0, 100], [0, 100]];
+    return 'polygon(' + pts.map(function (q) { return q[0].toFixed(2) + '% ' + q[1].toFixed(2) + '%'; }).join(',') + ')';
+  }
   STEPS.forEach(function (s) {
     var el = document.createElement('div');
     el.className = 'room';
@@ -116,10 +144,7 @@
     el.style.top = s.rect[1] + '%';
     el.style.width = (s.rect[2] - s.rect[0]) + '%';
     el.style.height = (s.rect[3] - s.rect[1]) + '%';
-    if (s.cut) {   // zona a L: si toglie l'angolo occupato da altre stanze
-      var cx = (s.cut[0] - s.rect[0]) / (s.rect[2] - s.rect[0]) * 100, cy = (s.cut[1] - s.rect[1]) / (s.rect[3] - s.rect[1]) * 100;
-      el.style.clipPath = 'polygon(0 0,100% 0,100% ' + cy + '%,' + cx + '% ' + cy + '%,' + cx + '% 100%,0 100%)';
-    }
+    if (s.cut) el.style.setProperty('--clip', lShape(s.rect, s.cut));   // stanza a L: il contorno salta l'angolo che non le appartiene
     var tag = document.createElement('span');
     tag.className = 'room__tag';
     if (s.label) { tag.style.left = s.label[0] + '%'; tag.style.top = s.label[1] + '%'; }
@@ -397,7 +422,38 @@
       p.style.left = (area.l + (aw - w) / 2) + 'px';
       p.style.top = (area.t + (ah - h) / 2) + 'px';
     });
+    fitTags();
   }
+
+  // etichette nelle stanze strette: su due righe se il nome ha due parole, altrimenti in verticale
+  function fitTags() {
+    STEPS.forEach(function (s) {
+      var tag = s.el.querySelector('.room__tag');
+      tag.classList.remove('is-wrap', 'is-vert', 'is-mini');
+      tag.style.maxWidth = '';
+      var W = s.el.offsetWidth, H = s.el.offsetHeight, rw = W - 10, rh = H - 10;
+      if (s.cut) {   // stanza a L: conta solo lo spazio libero attorno al punto dell'etichetta
+        var r = s.rect, c = s.cut, lx = s.label ? s.label[0] : 50, ly = s.label ? s.label[1] : 50;
+        var px = r[0] + (r[2] - r[0]) * lx / 100, py = r[1] + (r[3] - r[1]) * ly / 100;
+        var x0 = r[0], x1 = r[2], y0 = r[1], y1 = r[3];
+        if (py > c[1] && py < c[3]) { if (c[0] <= r[0]) x0 = c[2]; else x1 = c[0]; }
+        if (px > c[0] && px < c[2]) { if (c[1] <= r[1]) y0 = c[3]; else y1 = c[1]; }
+        rw = Math.min(rw, 2 * Math.min(px - x0, x1 - px) / (r[2] - r[0]) * W - 10);
+        rh = Math.min(rh, 2 * Math.min(py - y0, y1 - py) / (r[3] - r[1]) * H - 10);
+      }
+      if (!rw || tag.offsetWidth <= rw) return;
+      if (/\s/.test(s.name)) {
+        tag.classList.add('is-wrap');
+        tag.style.maxWidth = Math.max(rw, 56) + 'px';
+      } else if (tag.offsetWidth <= rh) {
+        tag.classList.add('is-vert');   // stanza stretta e lunga (corridoi): etichetta in verticale, più compatta
+      } else {
+        tag.classList.add('is-mini');   // stanza piccola (schermi stretti): etichetta ridotta, in verticale se serve
+        if (tag.offsetWidth > rw && tag.offsetWidth <= rh) tag.classList.add('is-vert');
+      }
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTags(); });
 
   // ---------------------------------------------------------------- pannello
   var shown = null;
@@ -509,10 +565,15 @@
       } else if (A.plan !== B.plan && A.plan === pi && A.kind === 'room') {
         rc = rectOf(A); dim = 1 - seg(k, 0, 0.5);
       }
-      var cutA = A.step && A.step.cut, cutB = B.step && B.step.cut, cr = cutA || cutB;
+      // angolo velato delle stanze a L (scivola anche lui se entrambe le stanze ne hanno uno)
+      var cutA = A.step && A.step.cut, cutB = B.step && B.step.cut;
       var cw = A.plan === B.plan && A.plan === pi ? lerp(cutA ? 1 : 0, cutB ? 1 : 0, k) : (A.plan === pi && cutA ? 1 : 0);
+      var cr = cutA && cutB ? [0, 1, 2, 3].map(function (j) { return lerp(cutA[j], cutB[j], k); }) : (cutA || cutB);
+      var owner = cutA && (!cutB || k < .5) ? A.step : (cutB ? B.step : null);
       cuts[pi].style.opacity = (dim * cw).toFixed(3);
-      if (cr && dim * cw > 0.001) {
+      if (cr && owner && dim * cw > 0.001) {
+        var sd = cutSide(owner.rect, owner.cut);
+        cuts[pi].className = 'spot-cut' + (sd.left ? ' is-l' : ' is-r') + (sd.top ? ' is-t' : ' is-b');
         cuts[pi].style.left = cr[0] + '%'; cuts[pi].style.top = cr[1] + '%';
         cuts[pi].style.width = (cr[2] - cr[0]) + '%'; cuts[pi].style.height = (cr[3] - cr[1]) + '%';
       }

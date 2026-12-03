@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261203c">
   <style>
     /* primo fotogramma: subito il blu del marchio e l'intro, mai una pagina bianca o "grezza" */
     html { background: #16304E; }
@@ -23,23 +23,23 @@
     .intro.is-on .intro__svg { visibility: visible; }
   </style>
   <script>
-    // Prima del rendering: l'intro parte a ogni apertura del sito e a ogni aggiornamento della pagina,
-    // anche se l'indirizzo finisce con #progetti, #contatti... Si salta solo cliccando "torna al sito"
-    // da una pagina progetto (si va dritti alla sezione) e con "riduci movimento".
+    // Prima del rendering: l'intro parte SEMPRE, a ogni apertura e a ogni aggiornamento della pagina.
+    // Se si arriva con #sezione nell'indirizzo (es. "torna al sito" da un progetto), la sezione viene
+    // ricordata e raggiunta da sola alla fine dell'intro. Si salta solo con "riduci movimento".
     (function () {
       var root = document.documentElement;
       root.classList.add('js');
-      var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-      var reload = nav ? nav.type === 'reload' : !!(performance.navigation && performance.navigation.type === 1);
-      var fromSite = false;
-      try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin && document.referrer.indexOf('/progetti/') > -1; } catch (e) {}
-      var back = !!location.hash && fromSite && !reload;
-      // aggiornando con #sezione nell'indirizzo: si toglie, così l'intro riparte e la pagina comincia dall'alto
-      if (location.hash && !back) history.replaceState(null, '', location.pathname + location.search);
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      root.classList.add(back || reduce ? 'intro-skip' : 'intro-lock');
+      if (reduce) { root.classList.add('intro-skip'); return; }
+      if (location.hash) {
+        var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        var reload = nav ? nav.type === 'reload' : false;
+        if (!reload) window.__odinGoTo = location.hash;
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      root.classList.add('intro-lock');
       // con l'intro la pagina riparte sempre dall'inizio (niente ripristino dello scroll)
-      if (!back && !reduce && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     })();
   </script>
 </head>
@@ -251,7 +251,7 @@
     </div>
   </footer>
 
-  <script src="js/intro.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/intro.js?v=20261203c" defer></script>
+  <script src="js/main.js?v=20261203c" defer></script>
 </body>
 </html>

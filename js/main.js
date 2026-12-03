@@ -21,6 +21,12 @@
     intro.classList.add('is-leaving');
     root.classList.remove('intro-lock');
     setTimeout(ready, 200);
+    // arrivati da "torna al sito" (es. #progetti): finita l'intro si scende da soli alla sezione
+    var goTo = window.__odinGoTo && document.querySelector(window.__odinGoTo);
+    if (goTo) setTimeout(function () {
+      goTo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', window.__odinGoTo);
+    }, 700);
     setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1400);
   }
 

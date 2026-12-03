@@ -87,7 +87,7 @@ em { font-style: italic; }
 /* punti d'aggancio: lo scroll si ferma dolcemente su ogni stanza */
 html { scroll-snap-type: y proximity; }
 .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; pointer-events: none; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--sea); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--sea); }   /* tutto lo schermo visibile, anche con la barra del browser ritirata */
 .stage > * { position: absolute; }
 
 /* cartina */
@@ -206,6 +206,11 @@ html { scroll-snap-type: y proximity; }
 .room__tag.is-wrap { white-space: normal; text-align: center; }
 .room__tag.is-vert { rotate: -90deg; padding: 3px 8px 4px; gap: 0; }
 .room__tag.is-mini { padding: 3px 5px 4px; gap: 0; }
+/* etichetta che non entra nella stanza: appena fuori dal riquadro d'oro */
+.room__tag.is-out { top: auto; bottom: calc(100% + 6px); translate: -50% 0; }
+.room__tag.is-out.is-below { top: calc(100% + 6px); bottom: auto; }
+.room__tag.is-line { display: flex; align-items: baseline; gap: 5px; }
+.room__tag.is-mini.is-line { gap: 4px; padding: 2px 4px 3px; }
 .room__tag.is-mini b { font-size: .5rem; letter-spacing: .05em; }
 .room__tag.is-mini small { font-size: .7rem; }
 .room__tag b { font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -247,7 +252,8 @@ html { scroll-snap-type: y proximity; }
 
 @media (max-width: 899px) {
   .panel {
-    left: 0; right: 0; top: auto; bottom: 0; translate: none; width: auto; height: max(220px, 30vh); overflow: hidden;
+    left: 0; right: 0; top: auto; bottom: 0; translate: none; width: auto; overflow: hidden;   /* altezza dal JS: quanto il contenuto */
+    transition: height .45s cubic-bezier(.22, 1, .36, 1);
     padding: 18px var(--gutter) calc(20px + env(safe-area-inset-bottom));
     background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -20px 40px -30px rgba(11, 26, 46, .4);
   }
@@ -277,7 +283,7 @@ html { scroll-snap-type: y proximity; }
 /* slideshow a scorrimento: la sezione resta ferma e le foto scorrono di lato mentre si scrolla */
 .ss { position: relative; height: calc(100vh + (var(--n) - 1) * 70vh); height: calc(100svh + (var(--n) - 1) * 70svh); }
 .ss__sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip;
   display: flex; flex-direction: column; justify-content: center;
   padding: 88px 0 clamp(20px, 4vh, 40px);
 }

@@ -86,6 +86,16 @@
   // porta da una stanza alla successiva, invece di dover scorrere per schermate intere.
   var TOUCH = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var COMPACT = TOUCH || window.innerWidth < 760;
+  // Unità di scorrimento: l'altezza dello schermo con le barre del browser visibili (100svh).
+  // La scena invece occupa tutto lo schermo visibile (100dvh): su iPhone, quando la barra degli
+  // indirizzi si ritira, la scena si allunga e sotto non resta una striscia vuota; il percorso
+  // di scorrimento però resta lo stesso, quindi niente salti.
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:100vh';
+  probe.style.height = '100svh';
+  document.body.appendChild(probe);
+  function unitH() { return probe.offsetHeight || window.innerHeight; }
+  var U = unitH();
   var VH_PER_U = COMPACT ? 10 : 16;
   var HOLD_OVERVIEW = COMPACT ? 70 : 140, HOLD_ROOM = COMPACT ? 55 : 120;   // in % di altezza schermo
   var TRANS_ROOM = COMPACT ? 40 : 60, TRANS_FLOOR = COMPACT ? 70 : 110;
@@ -158,7 +168,7 @@
     if (!tag.lastChild.textContent) tag.removeChild(tag.lastChild);
     el.appendChild(tag);
     plans[s.plan].appendChild(el);
-    s.el = el;
+    s.el = el; s.tag = tag;
   });
 
   // ---------------------------------------------------------------- cartina vettoriale (MapLibre, WebGL)
@@ -401,7 +411,7 @@
     return m;
   });
   function layoutStory() {
-    var vh = stage.clientHeight;
+    var vh = U;
     story.style.height = Math.round((TL.end + 100) / 100 * vh) + 'px';
     STOPS.forEach(function (s, i) { snaps[i].style.top = Math.round(s.snap / 100 * vh) + 'px'; });
   }
@@ -411,10 +421,11 @@
     var vw = window.innerWidth, vh = stage.clientHeight;
     var area;
     if (vw >= 900) {
+      panelH = null; panel.style.height = '';
       var pw = panel.offsetWidth;
       area = { l: 24, t: 92, r: vw - pw - 72, b: vh - 40 };
     } else {
-      area = { l: 16, t: 84, r: vw - 16, b: vh - panel.offsetHeight - 16 };
+      area = { l: 16, t: 84, r: vw - 16, b: vh - sizePanel() - 16 };
     }
     plans.forEach(function (p) {
       var img = p.querySelector('img');
@@ -429,32 +440,76 @@
     fitTags();
   }
 
-  // etichette nelle stanze strette: su due righe se il nome ha due parole, altrimenti in verticale
+  // Su telefono il pannello è alto quanto il suo contenuto (niente spazio bianco sotto testi brevi):
+  // si misura ogni fermata una volta, la pianta tiene conto della più alta, il pannello cambia
+  // altezza con una transizione morbida passando da una fermata all'altra.
+  var panelH = null;
+  function sizePanel() {
+    var keep = shown, maxH = 0;
+    panel.style.transition = 'none';
+    panel.style.height = 'auto';
+    panelH = null;
+    var hs = STOPS.map(function (s) {
+      shown = null; fillPanel(s);
+      var h = Math.ceil(panel.offsetHeight);
+      maxH = Math.max(maxH, h);
+      return h;
+    });
+    panelH = hs;
+    shown = null;
+    fillPanel(keep || STOPS[0]);
+    panel.offsetHeight;   // applica l'altezza senza transizione
+    panel.style.transition = '';
+    return maxH;
+  }
+
+  // Etichette: devono stare tutte dentro la propria stanza (larghezza E altezza).
+  // Si prova in ordine: normale, su due righe, in verticale, ridotta (anche su due righe o in verticale).
+  // Se nemmeno così entra (stanze minuscole su telefono), nella vista d'insieme l'etichetta non si
+  // mostra (la stanza resta segnata dal tratteggio) e, quando tocca a quella stanza, compare appena
+  // fuori dal riquadro d'oro, sopra (o sotto, se la stanza è in cima alla pianta).
+  var TRIES = [[], ['is-wrap'], ['is-vert'], ['is-mini'], ['is-mini', 'is-wrap'], ['is-mini', 'is-vert'], ['is-vert', 'is-line'], ['is-mini', 'is-vert', 'is-line']];   // is-line: nome e m² su una riga sola
   function fitTags() {
     STEPS.forEach(function (s) {
-      var tag = s.el.querySelector('.room__tag');
-      tag.classList.remove('is-wrap', 'is-vert', 'is-mini');
+      var tag = s.tag;
+      tag.className = 'room__tag';
       tag.style.maxWidth = '';
-      var W = s.el.offsetWidth, H = s.el.offsetHeight, rw = W - 10, rh = H - 10;
+      tag.style.left = s.label ? s.label[0] + '%' : '';
+      tag.style.top = s.label ? s.label[1] + '%' : '';
+      s.out = false;
+      var W = s.el.offsetWidth, H = s.el.offsetHeight;
+      if (!W || !H) return;   // pianta non ancora impaginata
+      var rw = W - 6, rh = H - 6;
       if (s.cut) {   // stanza a L: conta solo lo spazio libero attorno al punto dell'etichetta
         var r = s.rect, c = s.cut, lx = s.label ? s.label[0] : 50, ly = s.label ? s.label[1] : 50;
         var px = r[0] + (r[2] - r[0]) * lx / 100, py = r[1] + (r[3] - r[1]) * ly / 100;
         var x0 = r[0], x1 = r[2], y0 = r[1], y1 = r[3];
         if (py > c[1] && py < c[3]) { if (c[0] <= r[0]) x0 = c[2]; else x1 = c[0]; }
         if (px > c[0] && px < c[2]) { if (c[1] <= r[1]) y0 = c[3]; else y1 = c[1]; }
-        rw = Math.min(rw, 2 * Math.min(px - x0, x1 - px) / (r[2] - r[0]) * W - 10);
-        rh = Math.min(rh, 2 * Math.min(py - y0, y1 - py) / (r[3] - r[1]) * H - 10);
+        rw = Math.min(rw, 2 * Math.min(px - x0, x1 - px) / (r[2] - r[0]) * W - 6);
+        rh = Math.min(rh, 2 * Math.min(py - y0, y1 - py) / (r[3] - r[1]) * H - 6);
       }
-      if (!rw || tag.offsetWidth <= rw) return;
-      if (/\s/.test(s.name)) {
-        tag.classList.add('is-wrap');
-        tag.style.maxWidth = Math.max(rw, 56) + 'px';
-      } else if (tag.offsetWidth <= rh) {
-        tag.classList.add('is-vert');   // stanza stretta e lunga (corridoi): etichetta in verticale, più compatta
-      } else {
-        tag.classList.add('is-mini');   // stanza piccola (schermi stretti): etichetta ridotta, in verticale se serve
-        if (tag.offsetWidth > rw && tag.offsetWidth <= rh) tag.classList.add('is-vert');
+      var twoWords = /\s/.test(s.name);
+      for (var i = 0; i < TRIES.length; i++) {
+        var t = TRIES[i];
+        if (t.indexOf('is-wrap') >= 0 && !twoWords) continue;
+        tag.className = 'room__tag ' + t.join(' ');
+        var vert = t.indexOf('is-vert') >= 0;
+        if (t.indexOf('is-wrap') >= 0) tag.style.maxWidth = Math.max(rw, 40) + 'px';
+        else tag.style.maxWidth = '';
+        var w = vert ? tag.offsetHeight : tag.offsetWidth, h = vert ? tag.offsetWidth : tag.offsetHeight;
+        if (w <= rw && h <= rh) return;
       }
+      // non entra: fuori dal riquadro, centrata sulla stanza ma sempre dentro la pianta
+      s.out = true;
+      tag.style.maxWidth = '';
+      var below = s.rect[1] < 14;
+      tag.className = 'room__tag is-out' + (below ? ' is-below' : '');
+      var P = s.el.offsetParent ? s.el.offsetParent.offsetWidth : W;
+      var cx = s.el.offsetLeft + W / 2, half = tag.offsetWidth / 2 + 6;
+      var ok = Math.min(Math.max(cx, half), P - half);
+      tag.style.left = (50 + (ok - cx) / W * 100) + '%';
+      tag.style.top = '';
     });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTags(); });
@@ -466,6 +521,7 @@
   function fillPanel(stop) {
     if (stop === shown) return;
     shown = stop;
+    if (panelH && window.innerWidth < 900) panel.style.height = panelH[STOPS.indexOf(stop)] + 'px';
     var d = stop.info;
     pName.textContent = d.name;
     pArea.textContent = d.area;
@@ -598,6 +654,8 @@
       var active = (A.step === s ? wa : 0) + (B.step === s ? wb : 0);
       s.el.style.opacity = o.toFixed(3);
       s.el.style.setProperty('--act', active.toFixed(3));
+      // etichetta fuori misura: solo quando tocca a quella stanza, non nella vista d'insieme
+      s.tag.style.opacity = s.out ? (o > 0.001 ? Math.min(1, active / o) : 0).toFixed(3) : '';
     });
 
     // 6. pannello: il contenuto cambia a metà passaggio, con una dissolvenza continua
@@ -633,7 +691,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var INTRO = { sec: 0, len: 2.6, zoomFrom: 3.2, t0: 0 };
   var vCur = null, lastT = 0, running = false;
-  function target() { return Math.max(0, (window.scrollY - story.offsetTop) / stage.clientHeight * 100); }
+  function target() { return Math.max(0, (window.scrollY - story.offsetTop) / U * 100); }
   function frame(now) {
     var dt = lastT ? Math.min(64, now - lastT) : 16;
     lastT = now;
@@ -654,8 +712,10 @@
   window.addEventListener('resize', function () {
     var w = window.innerWidth, h = stage.clientHeight;
     if (w === lastW && Math.abs(h - lastH) < 2) return;
+    var wide = w !== lastW;
     lastW = w; lastH = h;
-    layoutStory(); layoutPlans(); lastCam = ''; zoomStyles(); request();
+    if (wide) { U = unitH(); layoutStory(); }   // solo l'altezza (barra del browser): il percorso non cambia
+    layoutPlans(); lastCam = ''; zoomStyles(); request();
   });
 
   if (!location.hash) window.scrollTo(0, 0);   // aggiornando si riparte dall'inizio: l'entrata parte sempre
@@ -740,7 +800,7 @@
     var ssnaps = slides.map(function () { var m = document.createElement('div'); m.className = 'snap'; m.setAttribute('aria-hidden', 'true'); ss.appendChild(m); return m; });
 
     function layoutSS() {
-      var vw = document.documentElement.clientWidth, vh = sticky.clientHeight, mobile = vw < 760;
+      var vw = document.documentElement.clientWidth, vh = Math.min(sticky.clientHeight, unitH()), mobile = vw < 760;
       var ratio = mobile ? 4 / 3 : 16 / 10;
       var cs = getComputedStyle(sticky);
       var used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + head.offsetHeight + sbar.offsetHeight +
@@ -754,11 +814,12 @@
       ss.style.setProperty('--sw', SW.toFixed(1) + 'px');
       ss.style.setProperty('--sh', (SW / ratio).toFixed(1) + 'px');
       ss.style.setProperty('--gap', GAP + 'px');
-      range = Math.max(1, ss.offsetHeight - vh);
+      range = Math.max(1, ss.offsetHeight - sticky.clientHeight);
       ssnaps.forEach(function (m, i) { m.style.top = Math.round(i / (N - 1) * range) + 'px'; });
       measure(); xC = xT; paint();
     }
     function measure() {
+      range = Math.max(1, ss.offsetHeight - sticky.clientHeight);   // la scena segue la barra del browser
       var p = -ss.getBoundingClientRect().top / range;
       xT = Math.min(1, Math.max(0, p)) * (N - 1);
     }
@@ -799,7 +860,7 @@
     window.addEventListener('scroll', kick, { passive: true });
     var ssW = 0, ssH = 0;
     window.addEventListener('resize', function () {   // come sopra: niente ricalcoli per la barra degli indirizzi
-      var w = document.documentElement.clientWidth, h = sticky.clientHeight;
+      var w = document.documentElement.clientWidth, h = unitH();
       if (w === ssW && Math.abs(h - ssH) < 2) return;
       ssW = w; ssH = h; layoutSS();
     });

@@ -32,7 +32,7 @@
           '<label class="pren__f pren__f--full"><span>Immobile</span><select name="Immobile">' +
             IMMOBILI.map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select></label>' +
           '<label class="pren__f"><span>Nome e cognome *</span><input name="Nome" autocomplete="name" required></label>' +
-          '<label class="pren__f"><span>Telefono *</span><input name="Telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +().\\-]{6,}"></label>' +
+          '<label class="pren__f"><span>Telefono *</span><input name="Telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +\\(\\)\\.\\-]{6,}"></label>' +
           '<label class="pren__f pren__f--full"><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>' +
           '<label class="pren__f"><span>Giorno preferito *</span><input name="Giorno" type="date" min="' + isoDay(tomorrow) + '" required></label>' +
           '<label class="pren__f"><span>Fascia oraria</span><select name="Fascia oraria">' +

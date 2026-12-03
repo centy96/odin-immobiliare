@@ -12,8 +12,9 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203n">
-  <link rel="stylesheet" href="progetto.css?v=20261203n">
+  <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203q">
+  <link rel="stylesheet" href="progetto.css?v=20261203q">
+  <link rel="stylesheet" href="../../css/prenota.css?v=20261203q">
   <script>document.documentElement.classList.add('js');
     // a ogni apertura o aggiornamento la pagina riparte dall'inizio, così l'entrata della mappa si vede sempre
     if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -287,7 +288,8 @@
         <p class="kicker">Ti interessa?</p>
         <h2 class="h2 h2--light">Vieni a vedere il progetto <em>a Siderno.</em></h2>
         <div class="contact__actions">
-          <a class="btn" href="tel:+393473601398">Chiama 347 360 1398</a>
+          <button type="button" class="btn" data-prenota="Villette a Siderno · Via Adelaide 11">Prenota un appuntamento</button>
+          <a class="btn btn--line" href="tel:+393473601398">Chiama 347 360 1398</a>
           <a class="btn btn--line" href="tel:+393285357208">Chiama 328 535 7208</a>
         </div>
         <p class="contact__where">Uffici: Via Spalato, 34 · Siderno (RC) &nbsp;·&nbsp; Immobile: Via Adelaide, 11 · Siderno (RC)</p>
@@ -308,9 +310,10 @@
     <button type="button" class="lightbox__btn lightbox__btn--next" id="lb-next" aria-label="Foto successiva">›</button>
   </dialog>
 
-  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203n" defer></script>
-  <script src="data/mondo.js?v=20261203n" defer></script>
+  <script src="../../assets/vendor/maplibre/maplibre-gl.js?v=20261203q" defer></script>
+  <script src="data/mondo.js?v=20261203q" defer></script>
+  <script src="../../js/prenota.js?v=20261203q" defer></script>
   <script src="../../js/ancore.js?v=20261203m" defer></script>
-  <script src="progetto.js?v=20261203n" defer></script>
+  <script src="progetto.js?v=20261203q" defer></script>
 </body>
 </html>

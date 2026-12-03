@@ -1,0 +1,66 @@
+/* Odin Ita Immobiliare — modulo "Prenota un appuntamento" (condiviso da home e progetti) */
+.pren {
+  --p-navy: #16304E; --p-ink: #0B1A2E; --p-gold: #B8924F; --p-gold-soft: #D2B57F; --p-gold-text: #8A6B33;
+  --p-paper: #F5F1EA; --p-line: #DCD4C6; --p-muted: #5E6874; --p-bad: #A8432F;
+  --p-serif: "Cormorant Garamond", Georgia, serif; --p-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 2px;
+  background: var(--p-paper); color: var(--p-ink); font-family: var(--p-sans); overflow: auto;
+  box-shadow: 0 40px 120px -30px rgba(11, 26, 46, .7);
+}
+.pren[open] { animation: pren-in .5s cubic-bezier(.22, 1, .36, 1); }
+.pren::backdrop { background: rgba(11, 26, 46, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@keyframes pren-in { from { opacity: 0; transform: translateY(24px); } }
+html.pren-open { overflow: hidden; }
+.pren [hidden] { display: none !important; }
+
+.pren__box { position: relative; padding: clamp(28px, 5vw, 48px); }
+.pren__box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--p-gold); }
+.pren__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: var(--p-navy); }
+.pren__x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.pren__x:hover { color: var(--p-gold-text); }
+.pren__kicker { font-size: .66rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--p-gold-text); }
+.pren__title { margin-top: 12px; font-family: var(--p-serif); font-weight: 500; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.05; color: var(--p-navy); }
+.pren__title em { color: var(--p-gold-text); }
+.pren__lead { margin-top: 12px; font-size: .92rem; line-height: 1.6; color: var(--p-muted); max-width: 34em; }
+
+.pren__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin-top: 28px; }
+.pren__f { display: grid; gap: 7px; }
+.pren__f--full { grid-column: 1 / -1; }
+.pren__f > span { font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--p-navy); }
+.pren__f input, .pren__f select, .pren__f textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--p-line); border-radius: 2px; background: #fff;
+  font: inherit; font-size: 1rem; color: var(--p-ink); transition: border-color .25s, box-shadow .25s;
+}
+.pren__f textarea { min-height: 88px; resize: vertical; }
+.pren__f select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2316304E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; }
+.pren__f input:focus, .pren__f select:focus, .pren__f textarea:focus { outline: none; border-color: var(--p-gold); box-shadow: 0 0 0 3px rgba(184, 146, 79, .22); }
+.pren__f.is-bad input, .pren__f.is-bad select { border-color: var(--p-bad); }
+.pren__f.is-bad > span { color: var(--p-bad); }
+.pren__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.pren__ok { display: flex; align-items: flex-start; gap: 12px; font-size: .8rem; line-height: 1.5; color: var(--p-muted); cursor: pointer; }
+.pren__ok input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--p-navy); cursor: pointer; }
+.pren__ok.is-bad span { color: var(--p-bad); }
+.pren__err { grid-column: 1 / -1; font-size: .84rem; color: var(--p-bad); }
+
+.pren__send {
+  grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; margin-top: 4px;
+  background: var(--p-navy); color: #fff; border: 0; border-radius: 2px; cursor: pointer;
+  font: inherit; font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; transition: background-color .3s;
+}
+.pren__send:hover { background: var(--p-ink); }
+.pren__send:disabled { opacity: .6; cursor: progress; }
+.pren__send:focus-visible, .pren__x:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 3px; }
+
+.pren__done { margin-top: 28px; text-align: center; padding: 12px 0 4px; }
+.pren__done svg { display: block; margin: 0 auto; width: 64px; height: 64px; fill: none; stroke: var(--p-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pren__done h3 { margin-top: 14px; font-family: var(--p-serif); font-weight: 500; font-size: 2rem; color: var(--p-navy); }
+.pren__done p { margin: 8px auto 0; max-width: 28em; font-size: .92rem; line-height: 1.6; color: var(--p-muted); }
+.pren__done .pren__send { margin-top: 24px; width: auto; }
+
+@media (max-width: 560px) {
+  .pren { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .pren__form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .pren[open] { animation: none; } }

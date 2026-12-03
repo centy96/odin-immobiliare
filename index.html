@@ -12,7 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261203n">
+  <link rel="stylesheet" href="css/style.css?v=20261203q">
+  <link rel="stylesheet" href="css/prenota.css?v=20261203q">
   <style>
     /* primo fotogramma: subito il blu del marchio e l'intro, mai una pagina bianca o "grezza" */
     html { background: #16304E; }
@@ -231,7 +232,10 @@
     <div class="container">
       <div class="footer__top reveal">
         <h2 class="footer__title">Vieni a trovarci <em>a Siderno.</em></h2>
-        <a href="tel:+393473601398" class="btn btn--gold">Chiamaci</a>
+        <div class="footer__actions">
+          <button type="button" class="btn btn--gold" data-prenota>Prenota un appuntamento</button>
+          <a href="tel:+393473601398" class="btn btn--line-light">Chiamaci</a>
+        </div>
       </div>
       <div class="footer__grid">
         <div class="reveal"><p class="label label--light">Uffici e sede legale</p><p>Via Spalato, 34<br>89048 Siderno (RC)</p></div>
@@ -251,8 +255,9 @@
     </div>
   </footer>
 
-  <script src="js/intro.js?v=20261203n" defer></script>
+  <script src="js/intro.js?v=20261203q" defer></script>
   <script src="js/ancore.js?v=20261203m" defer></script>
-  <script src="js/main.js?v=20261203n" defer></script>
+  <script src="js/prenota.js?v=20261203q" defer></script>
+  <script src="js/main.js?v=20261203q" defer></script>
 </body>
 </html>

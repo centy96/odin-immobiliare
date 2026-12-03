@@ -322,3 +322,12 @@ html.intro-skip .intro, html:not(.js) .intro { display: none; }
 @media (hover: none) and (pointer: coarse), (max-width: 759px) {
   .header.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(247, 244, 238, .98); }
 }
+
+/* etichetta dell'hero su telefono: "Progettazione · Costruzione · Vendita" sempre su una riga */
+@media (max-width: 480px) {
+  .hero .label { letter-spacing: .14em; gap: 10px; }
+  .hero .label::before { width: 20px; }
+}
+@media (max-width: 389px) {
+  .hero .label { font-size: .64rem; letter-spacing: .1em; }
+}

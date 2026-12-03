@@ -27,7 +27,7 @@
     // piano terra (pianta-terra.jpg)
     { plan: 0, rect: [8.5, 50, 68.5, 94], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
     // cucina e zona pranzo: un'unica tappa (la parte in basso a sinistra è passaggio verso il soggiorno)
-    { plan: 0, rect: [20, 5.5, 91, 40], cut: [20, 31.5, 51, 40], label: [49, 45], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'con zona pranzo', area: 'con la zona pranzo, nello stesso open space', text: 'Cucina ad angolo con piano di lavoro, piano cottura, lavello e colonna forno, e accanto il tavolo da sei vicino alla finestra sul giardino.' },
+    { plan: 0, rect: [20, 5.5, 91, 40], cut: [20, 31.5, 51, 40], label: [49, 45], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'con zona pranzo', area: 'con la zona pranzo', text: 'Cucina ad angolo con piano cottura, lavello e colonna forno. Accanto, il tavolo da sei vicino alla finestra sul giardino.' },
     { plan: 0, rect: [51, 40, 91, 49.5], name: 'Scala interna', area: '', text: 'Collega i tre livelli della casa, fino ai terrazzi in copertura.' },
     { plan: 0, rect: [69.5, 49.5, 90.5, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
     { plan: 0, rect: [69.5, 73, 91, 94], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },
@@ -82,9 +82,13 @@
   // alla volta. Ogni fermata resta ferma per un tratto (HOLD), tra una e l'altra c'è un passaggio
   // fluido (TRANS) in cui il riquadro scivola sulla stanza successiva. A metà di ogni fermata
   // c'è un punto d'aggancio dello scroll.
-  var VH_PER_U = 16;
-  var HOLD_OVERVIEW = 140, HOLD_ROOM = 120;   // in % di altezza schermo
-  var TRANS_ROOM = 60, TRANS_FLOOR = 110;
+  // Su telefono e tablet (dito, non mouse) il percorso è più corto: una "spinta" col dito
+  // porta da una stanza alla successiva, invece di dover scorrere per schermate intere.
+  var TOUCH = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var COMPACT = TOUCH || window.innerWidth < 760;
+  var VH_PER_U = COMPACT ? 10 : 16;
+  var HOLD_OVERVIEW = COMPACT ? 70 : 140, HOLD_ROOM = COMPACT ? 55 : 120;   // in % di altezza schermo
+  var TRANS_ROOM = COMPACT ? 40 : 60, TRANS_FLOOR = COMPACT ? 70 : 110;
   var STOPS = [], TL = {};
   (function schedule() {
     var v = 46 * VH_PER_U;
@@ -624,7 +628,8 @@
   // ---------------------------------------------------------------- movimento fluido
   // La scena non salta da una posizione all'altra a ogni scatto della rotellina: segue lo
   // scroll con un'inerzia morbida (costante di tempo SMOOTH_MS), fotogramma per fotogramma.
-  var SMOOTH_MS = 140;
+  // Col dito lo scorrimento del telefono è già morbido: la scena lo segue direttamente, senza ritardo.
+  var SMOOTH_MS = TOUCH ? 0 : 140;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var INTRO = { sec: 0, len: 2.6, zoomFrom: 3.2, t0: 0 };
   var vCur = null, lastT = 0, running = false;
@@ -634,7 +639,7 @@
     lastT = now;
     if (INTRO.sec < INTRO.len && !INTRO.wait) { if (!INTRO.t0) INTRO.t0 = now; INTRO.sec = Math.min(INTRO.len, (now - INTRO.t0) / 1000); }
     var vt = target();
-    if (vCur === null || reduce || Math.abs(vt - vCur) > 400) vCur = vt;   // salti lunghi (link, ricarica): niente corsa
+    if (vCur === null || reduce || !SMOOTH_MS || Math.abs(vt - vCur) > 400) vCur = vt;   // salti lunghi (link, ricarica): niente corsa
     else vCur += (vt - vCur) * (1 - Math.exp(-dt / SMOOTH_MS));
     if (Math.abs(vt - vCur) < 0.03) vCur = vt;
     update(vCur);
@@ -643,7 +648,15 @@
   }
   function request() { if (!running) { running = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', function () { layoutStory(); layoutPlans(); lastCam = ''; zoomStyles(); request(); });
+  // Sul telefono la barra degli indirizzi che compare e scompare manda continui "resize" mentre si
+  // scorre: si ridisegna tutto solo se cambia davvero lo spazio (larghezza o altezza della scena).
+  var lastW = window.innerWidth, lastH = stage.clientHeight;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = stage.clientHeight;
+    if (w === lastW && Math.abs(h - lastH) < 2) return;
+    lastW = w; lastH = h;
+    layoutStory(); layoutPlans(); lastCam = ''; zoomStyles(); request();
+  });
 
   if (!location.hash) window.scrollTo(0, 0);   // aggiornando si riparte dall'inizio: l'entrata parte sempre
   layoutStory();
@@ -771,7 +784,7 @@
     function sframe(t) {
       sraf = 0;
       var dt = slast ? Math.min(64, t - slast) : 16; slast = t;
-      if (calm) xC = xT; else xC += (xT - xC) * (1 - Math.exp(-dt / 110));
+      if (calm || TOUCH) xC = xT; else xC += (xT - xC) * (1 - Math.exp(-dt / 110));
       if (Math.abs(xT - xC) < 0.0008) xC = xT;
       paint();
       if (xC !== xT) sraf = requestAnimationFrame(sframe); else slast = 0;
@@ -784,7 +797,12 @@
     }
 
     window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', layoutSS);
+    var ssW = 0, ssH = 0;
+    window.addEventListener('resize', function () {   // come sopra: niente ricalcoli per la barra degli indirizzi
+      var w = document.documentElement.clientWidth, h = sticky.clientHeight;
+      if (w === ssW && Math.abs(h - ssH) < 2) return;
+      ssW = w; ssH = h; layoutSS();
+    });
     window.addEventListener('load', layoutSS);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutSS);
     layoutSS();

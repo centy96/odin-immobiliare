@@ -317,3 +317,8 @@ html.intro-skip .intro, html:not(.js) .intro { display: none; }
   .js .reveal, .js .hero-in { opacity: 1; transform: none; }
   .js .skyline__face, .js .skyline__ground { stroke-dashoffset: 0; fill-opacity: 1; }
 }
+
+/* Telefono e tablet: niente sfocatura dietro l'intestazione (pesa sullo scorrimento) */
+@media (hover: none) and (pointer: coarse), (max-width: 759px) {
+  .header.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(247, 244, 238, .98); }
+}

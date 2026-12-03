@@ -844,8 +844,8 @@
         if (!x.isIntersecting) return;
         io.unobserve(x.target);
         x.target.classList.add('is-on');
-        // finito il disegno, le linee di apertura porte e proiezione scala diventano tratteggiate
-        if (x.target === td) setTimeout(function () { td.classList.add('is-drawn'); }, 5200);
+        // finito il disegno gli assi diventano a tratto e punto e il tasto risponde subito al passaggio del mouse
+        if (x.target === td) setTimeout(function () { td.classList.add('is-drawn'); }, 3800);
       });
     }, { threshold: .3 });
     if (td) io.observe(td);

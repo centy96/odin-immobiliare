@@ -53,7 +53,7 @@
   var FLOORS = [
     { name: 'Piano terra', area: '54,64 m² interni', text: 'La zona giorno: un open space con cucina e soggiorno, il ripostiglio e il bagno di servizio.',
       list: [['Cucina e soggiorno', '47,39 m²'], ['Ripostiglio', '3,80 m²'], ['Bagno', '3,45 m²']] },
-    { name: 'Piano primo', area: '50,61 m² interni + 17,57 m² di balconi', text: 'La zona notte: due camere, uno studio, due bagni e la cabina armadio.',
+    { name: 'Piano primo', area: '50,61 m² interni + 17,57 m² di balconi', text: 'La zona notte: tre camere da letto (una usabile anche come studio), due bagni e la cabina armadio.',
       list: [['Camera', '14,06 m²'], ['Camera 1', '11,00 m²'], ['Studio', '9,53 m²'], ['Cabina armadio', '4,41 m²'], ['Bagno', '4,09 m²'], ['Bagno 1', '3,96 m²'], ['Disimpegno', '3,56 m²'], ['Balconi', '9,63 + 7,94 m²']] },
     { name: 'Copertura', area: '69,35 m² di terrazzi + 7,80 m² interni', text: 'Due terrazzi sul tetto, collegati dalla scala e dal locale tecnico.',
       list: [['Terrazzo', '35,20 m²'], ['Terrazzo', '34,15 m²'], ['Locale tecnico', '4,37 m²'], ['Disimpegno', '3,43 m²']] }

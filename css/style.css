@@ -290,7 +290,7 @@ html.intro-skip .intro, html:not(.js) .intro { display: none; }
 .footer__top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 32px; padding-bottom: 64px; border-bottom: 1px solid var(--line-dark); }
 .footer__title { font-family: var(--serif); font-weight: 500; color: var(--paper); font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; }
 .footer__title em { color: var(--gold-soft); }
-.footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 56px 0 64px; }
+.footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 56px 0 64px; }
 .footer__grid .label { margin-bottom: 14px; }
 .footer__grid p:not(.label) { font-size: .98rem; overflow-wrap: anywhere; }
 .footer__grid a { text-decoration: none; color: var(--paper); transition: color .3s; }

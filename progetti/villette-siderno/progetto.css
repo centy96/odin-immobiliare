@@ -475,3 +475,4 @@ html:not(.js) .stage__mapwrap, html:not(.js) .loader, html:not(.js) .legend, htm
   .place__waves .wave { animation: none; }
   .place__item { opacity: 1; transform: none; transition: none; }
 }
+.foot a { color: inherit; text-decoration: none; }

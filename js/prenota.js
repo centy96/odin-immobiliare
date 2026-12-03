@@ -126,7 +126,7 @@
         dlg.querySelector('.pren__close').focus();
       })
       .catch(function () {
-        error('Non è stato possibile inviare la richiesta. Riprova tra poco oppure chiamaci al 347 360 1398.');
+        error('Non è stato possibile inviare la richiesta. Riprova tra poco oppure chiamaci al 328 535 7208.');
       })
       .then(function () { state = null; btn.disabled = false; btn.textContent = 'Invia la richiesta'; });
   }

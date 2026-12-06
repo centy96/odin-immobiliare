@@ -229,6 +229,7 @@ html { scroll-snap-type: y proximity; }
 .panel__name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 3.4vw, 3.2rem); line-height: 1; color: var(--navy); }
 .panel__area { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--gold-text); min-height: 1.6em; }
 .panel__text { margin-top: 14px; color: var(--muted); max-width: 26em; }
+.panel__area:empty { display: none; }   /* stanze senza misura (es. studio o camera 2) */
 .panel__photo { display: none; margin-bottom: 20px; overflow: hidden; background: var(--line); }
 .panel.has-photo .panel__photo { display: block; }
 .panel__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }

@@ -37,8 +37,8 @@
     { plan: 1, rect: [60, 23, 89, 39.5], name: 'Cabina armadio', area: '4,41 m²', text: 'Un guardaroba dedicato, accanto alla camera.' },
     { plan: 1, rect: [38.5, 40, 52, 68], name: 'Disimpegno', area: '3,56 m²', text: 'Distribuisce le stanze della zona notte.' },
     { plan: 1, rect: [12.5, 40, 38.5, 58.5], name: 'Bagno', area: '4,09 m²', text: 'Secondo bagno con doccia.' },
-    { plan: 1, rect: [12.5, 59.5, 48.5, 92.5], cut: [38.5, 59.5, 48.5, 69], name: 'Studio', photo: 'img/interno-studio.jpg', area: '9,53 m²', text: 'Studio o terza camera, con affaccio sul balcone.' },
-    { plan: 1, rect: [49.5, 59.5, 88.5, 92.5], cut: [49.5, 59.5, 55.5, 69], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '11,00 m²', text: 'Seconda camera, con accesso al balcone da 9,63 m².' },
+    { plan: 1, rect: [12.5, 59.5, 48.5, 92.5], cut: [38.5, 59.5, 48.5, 69], name: 'Studio\u00a0o camera\u00a02', photo: 'img/interno-studio.jpg', area: '', text: 'Da usare come studio o come camera da letto, con affaccio sul balcone.' },
+    { plan: 1, rect: [49.5, 59.5, 88.5, 92.5], cut: [49.5, 59.5, 55.5, 69], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '11,00 m²', text: 'Camera da letto, con accesso al balcone da 9,63 m².' },
     // copertura (tavola-copertura.png)
     { plan: 2, rect: [4.5, 3.5, 94.5, 39.5], cut: [70.5, 3.5, 94.5, 11], label: [55.3, 51.4], name: 'Terrazzo', area: '34,15 m²', text: 'Il primo dei due terrazzi sul tetto: spazio all\'aperto per pranzi, relax e verde.' },
     { plan: 2, rect: [20.5, 41.5, 43.5, 59], name: 'Locale tecnico', area: '4,37 m²', text: 'Il locale per gli impianti della casa.' },
@@ -54,7 +54,7 @@
     { name: 'Piano terra', area: '54,64 m² interni', text: 'La zona giorno: un open space con cucina e soggiorno, il ripostiglio e il bagno di servizio.',
       list: [['Cucina e soggiorno', '47,39 m²'], ['Ripostiglio', '3,80 m²'], ['Bagno', '3,45 m²']] },
     { name: 'Piano primo', area: '50,61 m² interni + 17,57 m² di balconi', text: 'La zona notte: tre camere da letto (una usabile anche come studio), due bagni e la cabina armadio.',
-      list: [['Camera', '14,06 m²'], ['Camera 1', '11,00 m²'], ['Studio', '9,53 m²'], ['Cabina armadio', '4,41 m²'], ['Bagno', '4,09 m²'], ['Bagno 1', '3,96 m²'], ['Disimpegno', '3,56 m²'], ['Balconi', '9,63 + 7,94 m²']] },
+      list: [['Camera', '14,06 m²'], ['Camera 1', '11,00 m²'], ['Studio o camera 2', ''], ['Cabina armadio', '4,41 m²'], ['Bagno', '4,09 m²'], ['Bagno 1', '3,96 m²'], ['Disimpegno', '3,56 m²'], ['Balconi', '9,63 + 7,94 m²']] },
     { name: 'Copertura', area: '69,35 m² di terrazzi + 7,80 m² interni', text: 'Due terrazzi sul tetto, collegati dalla scala e dal locale tecnico.',
       list: [['Terrazzo', '35,20 m²'], ['Terrazzo', '34,15 m²'], ['Locale tecnico', '4,37 m²'], ['Disimpegno', '3,43 m²']] }
   ];

@@ -13,7 +13,7 @@
   <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css?v=20261203s">
-  <link rel="stylesheet" href="progetto.css?v=20261206b">
+  <link rel="stylesheet" href="progetto.css?v=20261207a">
   <link rel="stylesheet" href="../../css/prenota.css?v=20261203s">
   <script>document.documentElement.classList.add('js');
     // a ogni apertura o aggiornamento la pagina riparte dall'inizio, così l'entrata della mappa si vede sempre
@@ -76,7 +76,6 @@
           <h2 class="render-copy__title">Tre livelli, <em>due terrazzi sul tetto.</em></h2>
           <ul class="render-copy__facts">
             <li><strong>120</strong> m² di superficie</li>
-            <li><strong>87</strong> m² tra balconi e terrazzi</li>
             <li><strong>3</strong> camere da letto</li>
             <li><strong>3</strong> bagni</li>
           </ul>
@@ -85,7 +84,7 @@
         <div class="plans" id="plans" aria-hidden="true">
           <div class="plan" data-plan="0"><img src="img/pianta-terra.jpg" alt="" width="832" height="1280"></div>
           <div class="plan" data-plan="1"><img src="img/pianta-primo.jpg" alt="" width="1073" height="1600"></div>
-          <div class="plan plan--drawing" data-plan="2"><img src="img/tavola-copertura.png" alt="" width="711" height="1134"></div>
+          <div class="plan plan--drawing" data-plan="2"><img src="img/tavola-copertura-pulita.png" alt="" width="711" height="1134"></div>
         </div>
 
         <aside class="panel" id="panel" aria-live="polite">
@@ -101,7 +100,7 @@
             <p class="panel__text" id="panel-text"></p>
             <ul class="panel__list" id="panel-list"></ul>
           </div>
-          <p class="panel__note">Superfici utili da progetto · render indicativi</p>
+          <p class="panel__note">Piante e render di progetto, indicativi</p>
         </aside>
 
         <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -115,7 +114,7 @@
         <h2 class="h2">Una casa su tre livelli, <em>pensata per vivere fuori.</em></h2>
         <dl class="numbers">
           <div><dt>Superficie</dt><dd><b class="count" data-to="120">120</b><span>m²</span></dd></div>
-          <div><dt>Balconi e terrazzi</dt><dd><b class="count" data-to="87">87</b><span>m²</span></dd></div>
+          <div><dt>Livelli</dt><dd><b class="count" data-to="3">3</b></dd></div>
           <div><dt>Camere da letto</dt><dd><b class="count" data-to="3">3</b></dd></div>
           <div><dt>Bagni</dt><dd><b class="count" data-to="3">3</b></dd></div>
         </dl>
@@ -314,6 +313,6 @@
   <script src="data/mondo.js?v=20261203s" defer></script>
   <script src="../../js/prenota.js?v=20261203x" defer></script>
   <script src="../../js/ancore.js?v=20261203m" defer></script>
-  <script src="progetto.js?v=20261206b" defer></script>
+  <script src="progetto.js?v=20261207a" defer></script>
 </body>
 </html>

@@ -25,25 +25,25 @@
   // label = posizione dell'etichetta in % del riquadro (se manca, al centro).
   var STEPS = [
     // piano terra (pianta-terra.jpg)
-    { plan: 0, rect: [8.5, 50, 68.5, 94], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: '47,39 m² con cucina', area: '47,39 m² con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
+    { plan: 0, rect: [8.5, 50, 68.5, 94], name: 'Soggiorno', photo: 'img/interno-soggiorno.jpg', tag: 'con cucina', area: 'con la cucina', text: 'Si entra direttamente nella zona giorno: un unico grande ambiente luminoso.' },
     // cucina e zona pranzo: un'unica tappa (la parte in basso a sinistra è passaggio verso il soggiorno)
     { plan: 0, rect: [20, 5.5, 91, 40], cut: [20, 31.5, 51, 40], label: [49, 45], name: 'Cucina', photo: 'img/interno-cucina.jpg', tag: 'con zona pranzo', area: 'con la zona pranzo', text: 'Cucina ad angolo con piano cottura, lavello e colonna forno. Accanto, il tavolo da sei vicino alla finestra sul giardino.' },
     { plan: 0, rect: [51, 40, 91, 49.5], name: 'Scala interna', area: '', text: 'Collega i tre livelli della casa, fino ai terrazzi in copertura.' },
-    { plan: 0, rect: [69.5, 49.5, 90.5, 72.5], name: 'Ripostiglio', area: '3,80 m²', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
-    { plan: 0, rect: [69.5, 73, 91, 94], name: 'Bagno', area: '3,45 m²', text: 'Bagno di servizio al piano terra.' },
+    { plan: 0, rect: [69.5, 49.5, 90.5, 72.5], name: 'Ripostiglio', area: '', text: 'Uno spazio di servizio per tenere tutto in ordine.' },
+    { plan: 0, rect: [69.5, 73, 91, 94], name: 'Bagno', area: '', text: 'Bagno di servizio al piano terra.' },
     // piano primo (pianta-primo.jpg)
-    { plan: 1, rect: [10, 6, 59.5, 39.5], name: 'Camera', photo: 'img/interno-camera.jpg', area: '14,06 m²', text: 'Camera matrimoniale, affacciata sul balcone da 7,94 m².' },
-    { plan: 1, rect: [60, 6, 89, 22], name: 'Bagno 1', photo: 'img/interno-bagno.jpg', area: '3,96 m²', text: 'Bagno con doccia.' },
-    { plan: 1, rect: [60, 23, 89, 39.5], name: 'Cabina armadio', area: '4,41 m²', text: 'Un guardaroba dedicato, accanto alla camera.' },
-    { plan: 1, rect: [38.5, 40, 52, 68], name: 'Disimpegno', area: '3,56 m²', text: 'Distribuisce le stanze della zona notte.' },
-    { plan: 1, rect: [12.5, 40, 38.5, 58.5], name: 'Bagno', area: '4,09 m²', text: 'Secondo bagno con doccia.' },
+    { plan: 1, rect: [10, 6, 59.5, 39.5], name: 'Camera', photo: 'img/interno-camera.jpg', area: '', text: 'Camera matrimoniale, affacciata sul balcone.' },
+    { plan: 1, rect: [60, 6, 89, 22], name: 'Bagno 1', photo: 'img/interno-bagno.jpg', area: '', text: 'Bagno con doccia.' },
+    { plan: 1, rect: [60, 23, 89, 39.5], name: 'Cabina armadio', area: '', text: 'Un guardaroba dedicato, accanto alla camera.' },
+    { plan: 1, rect: [38.5, 40, 52, 68], name: 'Disimpegno', area: '', text: 'Distribuisce le stanze della zona notte.' },
+    { plan: 1, rect: [12.5, 40, 38.5, 58.5], name: 'Bagno', area: '', text: 'Secondo bagno con doccia.' },
     { plan: 1, rect: [12.5, 59.5, 48.5, 92.5], cut: [38.5, 59.5, 48.5, 69], name: 'Studio\u00a0o camera\u00a02', photo: 'img/interno-studio.jpg', area: '', text: 'Da usare come studio o come camera da letto, con affaccio sul balcone.' },
-    { plan: 1, rect: [49.5, 59.5, 88.5, 92.5], cut: [49.5, 59.5, 55.5, 69], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '11,00 m²', text: 'Camera da letto, con accesso al balcone da 9,63 m².' },
+    { plan: 1, rect: [49.5, 59.5, 88.5, 92.5], cut: [49.5, 59.5, 55.5, 69], name: 'Camera 1', photo: 'img/interno-camera-1.jpg', area: '', text: 'Camera da letto, con accesso al balcone.' },
     // copertura (tavola-copertura.png)
-    { plan: 2, rect: [4.5, 3.5, 94.5, 39.5], cut: [70.5, 3.5, 94.5, 11], label: [55.3, 51.4], name: 'Terrazzo', area: '34,15 m²', text: 'Il primo dei due terrazzi sul tetto: spazio all\'aperto per pranzi, relax e verde.' },
-    { plan: 2, rect: [20.5, 41.5, 43.5, 59], name: 'Locale tecnico', area: '4,37 m²', text: 'Il locale per gli impianti della casa.' },
-    { plan: 2, rect: [44.5, 40.5, 57.5, 59.5], name: 'Disimpegno', area: '3,43 m²', text: 'L\'arrivo della scala, con le porte sui due terrazzi.' },
-    { plan: 2, rect: [5, 60.5, 94.5, 97.5], label: [55, 50], name: 'Terrazzo', area: '35,20 m²', text: 'Il secondo terrazzo: in tutto quasi 70 m² all\'aperto, sopra la casa.' }
+    { plan: 2, rect: [4.5, 3.5, 94.5, 39.5], cut: [70.5, 3.5, 94.5, 11], label: [55.3, 51.4], name: 'Terrazzo', area: '', text: 'Il primo dei due terrazzi sul tetto: spazio all\'aperto per pranzi, relax e verde.' },
+    { plan: 2, rect: [20.5, 41.5, 43.5, 59], name: 'Locale tecnico', area: '', text: 'Il locale per gli impianti della casa.' },
+    { plan: 2, rect: [44.5, 40.5, 57.5, 59.5], name: 'Disimpegno', area: '', text: 'L\'arrivo della scala, con le porte sui due terrazzi.' },
+    { plan: 2, rect: [5, 60.5, 94.5, 97.5], label: [55, 50], name: 'Terrazzo', area: '', text: 'Il secondo terrazzo: altro spazio all\'aperto, sopra la casa.' }
   ];
 
   // scritte già stampate sulla tavola della copertura, coperte perché le sostituiscono le etichette (in %)
@@ -51,12 +51,12 @@
 
   // Vista d'insieme di ogni piano, mostrata prima delle singole stanze
   var FLOORS = [
-    { name: 'Piano terra', area: '54,64 m² interni', text: 'La zona giorno: un open space con cucina e soggiorno, il ripostiglio e il bagno di servizio.',
-      list: [['Cucina e soggiorno', '47,39 m²'], ['Ripostiglio', '3,80 m²'], ['Bagno', '3,45 m²']] },
-    { name: 'Piano primo', area: '50,61 m² interni + 17,57 m² di balconi', text: 'La zona notte: tre camere da letto (una usabile anche come studio), due bagni e la cabina armadio.',
-      list: [['Camera', '14,06 m²'], ['Camera 1', '11,00 m²'], ['Studio o camera 2', ''], ['Cabina armadio', '4,41 m²'], ['Bagno', '4,09 m²'], ['Bagno 1', '3,96 m²'], ['Disimpegno', '3,56 m²'], ['Balconi', '9,63 + 7,94 m²']] },
-    { name: 'Copertura', area: '69,35 m² di terrazzi + 7,80 m² interni', text: 'Due terrazzi sul tetto, collegati dalla scala e dal locale tecnico.',
-      list: [['Terrazzo', '35,20 m²'], ['Terrazzo', '34,15 m²'], ['Locale tecnico', '4,37 m²'], ['Disimpegno', '3,43 m²']] }
+    { name: 'Piano terra', area: 'La zona giorno', text: 'Un open space con cucina e soggiorno, il ripostiglio e il bagno di servizio.',
+      list: [['Cucina e soggiorno', ''], ['Ripostiglio', ''], ['Bagno', '']] },
+    { name: 'Piano primo', area: 'La zona notte', text: 'Tre camere da letto (una usabile anche come studio), due bagni, la cabina armadio e due balconi.',
+      list: [['Camera', ''], ['Camera 1', ''], ['Studio o camera 2', ''], ['Cabina armadio', ''], ['Bagno', ''], ['Bagno 1', ''], ['Disimpegno', ''], ['Due balconi', '']] },
+    { name: 'Copertura', area: 'Due terrazzi sul tetto', text: 'Collegati dalla scala e dal locale tecnico: spazio all\'aperto per pranzi, relax e verde.',
+      list: [['Terrazzo', ''], ['Terrazzo', ''], ['Locale tecnico', ''], ['Disimpegno', '']] }
   ];
 
   // ---------------------------------------------------------------- utilità

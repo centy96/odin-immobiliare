@@ -1,0 +1,19 @@
+// Configurazione Cloudflare: il sito (file statici) + la funzione che invia le prenotazioni per email.
+{
+  "name": "odin-immobiliare",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "send_email": [
+    { "name": "MAIL", "destination_address": "odinimmobiliare@gmail.com" }
+  ],
+  "routes": [
+    { "pattern": "odinimmobiliare.com", "custom_domain": true },
+    { "pattern": "www.odinimmobiliare.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

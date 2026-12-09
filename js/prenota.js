@@ -1,14 +1,12 @@
 /* Odin Ita Immobiliare — "Prenota un appuntamento"
    Un solo modulo per tutto il sito: si apre da qualsiasi elemento con [data-prenota]
    (il valore, se c'è, indica l'immobile: es. data-prenota="Villette a Siderno · Via Adelaide 11").
-   Il sito è statico (GitHub Pages): la richiesta parte verso FormSubmit, che la inoltra
-   per email a odinimmobiliare@gmail.com. La prima richiesta in assoluto fa arrivare a quella
-   casella un'email di attivazione: va confermata una volta sola. */
+   La richiesta va a /api/prenota: la funzione in worker/index.js (Cloudflare) la inoltra
+   per email a odinimmobiliare@gmail.com, con "Rispondi" che va direttamente al cliente. */
 (function () {
   'use strict';
 
-  var TO = 'odinimmobiliare@gmail.com';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+  var ENDPOINT = '/api/prenota';
   var IMMOBILI = ['Villette a Siderno · Via Adelaide 11', 'Altro / informazioni generali'];
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -100,12 +98,10 @@
 
     var data = {};
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.name === '_honey') return;
+      if (!el.name) return;
       data[el.name] = el.type === 'checkbox' ? (el.checked ? 'Sì' : 'No') : el.value.trim();
     });
     if (data.Giorno) { var d = data.Giorno.split('-'); data.Giorno = d[2] + '/' + d[1] + '/' + d[0]; }
-    data._subject = 'Richiesta appuntamento · ' + data.Immobile + ' · ' + data.Nome;
-    data._template = 'table';
     data.Pagina = location.href.split('#')[0];
 
     state = 'sending';

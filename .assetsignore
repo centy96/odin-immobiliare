@@ -1,0 +1,11 @@
+# File del repository che non fanno parte del sito pubblico
+.assetsignore
+.git
+.gitignore
+.nojekyll
+.wrangler
+wrangler.jsonc
+worker
+node_modules
+Apri il sito.command
+.DS_Store

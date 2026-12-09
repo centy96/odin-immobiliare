@@ -9,3 +9,4 @@ worker
 node_modules
 Apri il sito.command
 .DS_Store
+assets/vendor/d3-*.js
